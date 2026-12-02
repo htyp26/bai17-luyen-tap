@@ -467,17 +467,62 @@
     }
 
     #btn-start {
-      left: 39.6%;
-      top: 75.6%;
-      width: 20.8%;
-      height: 8.8%;
+      left: 39.4%;
+      top: 75.3%;
+      width: 21.2%;
+      height: 9.2%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #87de53 0%, #52b838 52%, #3a9625 100%);
+      border: 3px solid #2b6f1a;
+      box-shadow: 0 4px 0 #245b15, 0 8px 18px rgba(20, 52, 14, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.5);
+      color: #ffffff;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 2px rgba(18, 56, 12, 0.55);
     }
 
-    #btn-guide {
-      left: 74.7%;
-      top: 75.3%;
-      width: 17.2%;
-      height: 7.9%;
+    #btn-start:hover {
+      background: linear-gradient(180deg, #95e862 0%, #5cc441 52%, #42a32c 100%);
+      box-shadow: 0 5px 0 #245b15, 0 10px 22px rgba(20, 52, 14, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+      transform: translateY(-1px);
+    }
+
+    #btn-start:active {
+      box-shadow: 0 2px 0 #245b15, 0 4px 10px rgba(20, 52, 14, 0.3), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      transform: translateY(2px) scale(0.99);
+    }
+
+    /* Che nút HƯỚNG DẪN trên ảnh nền màn hình đăng nhập */
+    .login-guide-mask {
+      position: absolute;
+      left: 74.1%;
+      top: 74.6%;
+      width: 18.4%;
+      height: 9.2%;
+      border-radius: 24px;
+      pointer-events: none;
+      z-index: 6;
+      background: linear-gradient(150deg, #b8cd5d 0%, #a9c65a 52%, #94ba58 100%);
+      box-shadow: 0 0 12px 7px rgba(170, 198, 90, 0.96);
+    }
+
+    /* Màn hình trung gian: Hành trình 4 vòng chơi */
+    .journey-start-btn {
+      left: 38.0%;
+      top: 79.6%;
+      width: 24.0%;
+      height: 9.2%;
+      border-radius: 9999px;
+      z-index: 10;
+    }
+
+    .journey-start-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 22px rgba(253, 224, 71, 0.55);
     }
 
     /* Toast thông báo lỗi nhẹ nhàng trên giao diện */
@@ -532,57 +577,9 @@
       pointer-events: none;
     }
 
-    /* Top HUD */
-    .r1-hud {
-      position: relative;
-      z-index: 20;
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 12px 18px 6px;
-    }
-
-    .r1-game-title {
-      font-weight: 900;
-      font-size: 24px;
-      letter-spacing: 0.5px;
-      color: #fef08a;
-      text-shadow:
-        -2px -2px 0 #2f5e16,
-         2px -2px 0 #2f5e16,
-        -2px  2px 0 #2f5e16,
-         2px  2px 0 #2f5e16,
-         0px  4px 8px rgba(0, 0, 0, 0.35);
-    }
-
-    .r1-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 14px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
-      white-space: nowrap;
-    }
-
-    .r1-pill-round {
-      background: linear-gradient(180deg, #65a30d 0%, #3f7818 100%);
-      color: #ffffff;
-      border: 3px solid #7c4a21;
-    }
-
-    .r1-pill-cream {
-      background: linear-gradient(180deg, #fffdf4 0%, #f5ebd1 100%);
-      color: #4b3319;
-      border: 2px solid #d6be8a;
-    }
-
+    /* Top HUD (shared unified bar across rounds, keep star & progress helpers) */
     .r1-star {
-      font-size: 1.15em;
+      font-size: 1.1em;
       color: #d1d5db;
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s;
       display: inline-block;
@@ -592,15 +589,6 @@
       color: #f59e0b;
       text-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
       transform: scale(1.18);
-    }
-
-    .r1-progress-card {
-      background: rgba(255, 252, 240, 0.94);
-      border: 2px solid #c9b27c;
-      border-radius: 14px;
-      padding: 5px 12px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
-      min-width: 220px;
     }
 
     .r1-progress-track {
@@ -642,8 +630,8 @@
       display: grid;
       grid-template-columns: 43% 57%;
       align-items: stretch;
-      height: calc(100% - 96px);
-      padding: 4px 18px 28px;
+      height: 100%;
+      padding: 78px 18px 28px;
       gap: 12px;
     }
 
@@ -2630,13 +2618,13 @@
     #round-4-view .py-bubble.is-success { color: #15803d; }
 
 
-    /* Center Wooden Board Panel */
+    /* Center Wooden Board Panel (positioned left of truck & clear of left kiosk) */
     #round-4-view .board-area {
       position: absolute;
-      left: 27.0%;
+      left: 28.2%;
       top: 26.8%;
-      width: 46.6%;
-      height: 38.8%;
+      width: 33.0%;
+      height: 45.2%;
       z-index: 10;
       display: flex;
       flex-direction: column;
@@ -2649,12 +2637,13 @@
       background: linear-gradient(180deg, #f8fbff 0%, #e8f2fd 100%);
       border: 2.5px solid #93c5fd;
       border-radius: 14px;
-      padding: 2.0% 3.0%;
+      padding: 10px 14px;
       box-shadow: 0 8px 22px rgba(30, 58, 138, 0.24), inset 0 1px 0 #fff;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 0.34em;
+      justify-content: flex-start;
+      gap: 6px;
+      overflow: hidden;
     }
 
 
@@ -2662,37 +2651,45 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       border-bottom: 1.5px solid rgba(148, 163, 184, 0.35);
-      padding-bottom: 0.3em;
+      padding-bottom: 4px;
+      flex-shrink: 0;
     }
 
 
     #round-4-view .mission-title {
-      font-size: clamp(10px, 1.15cqw, 18px);
+      font-size: 13px;
       font-weight: 800;
       color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
 
     #round-4-view .mission-pill {
-      font-size: clamp(8.5px, 0.9cqw, 14px);
+      font-size: 11px;
       font-weight: 700;
-      padding: 0.18em 0.7em;
+      padding: 2px 9px;
       border-radius: 999px;
       background: #dbeafe;
       color: #1d4ed8;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
 
     #round-4-view .rule-banner {
-      font-size: clamp(9px, 0.96cqw, 14.5px);
+      font-size: 12px;
       color: #334155;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       border: 1.5px solid #bfdbfe;
       border-radius: 8px;
-      padding: 0.35em 0.7em;
+      padding: 4px 8px;
       font-weight: 600;
       text-align: center;
+      flex-shrink: 0;
     }
 
 
@@ -2703,17 +2700,19 @@
     }
 
 
-    /* Single-Crate Card (large, legible text) */
+    /* Single-Crate Card (compact & overflow-safe) */
     #round-4-view .single-crate-box {
-      flex: 1;
+      flex: 1 1 auto;
+      min-height: 0;
       background: #ffffff;
       border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 0.55em 0.9em;
+      border-radius: 11px;
+      padding: 8px 11px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 0.45em;
+      gap: 7px;
+      overflow: hidden;
     }
 
 
@@ -2721,32 +2720,35 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.8em;
+      gap: 8px;
+      flex-wrap: nowrap;
     }
 
 
     #round-4-view .crate-badge {
-      font-size: clamp(10px, 1.08cqw, 16px);
+      font-size: 13px;
       font-weight: 800;
       color: #1e293b;
+      white-space: nowrap;
     }
 
 
     #round-4-view .crate-label-big {
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(13px, 1.48cqw, 22px);
+      font-size: 16.5px;
       font-weight: 800;
       background: #fef3c7;
       border: 2px solid #f59e0b;
-      padding: 0.22em 0.78em;
+      padding: 3px 10px;
       border-radius: 8px;
       color: #78350f;
+      white-space: nowrap;
     }
 
 
     #round-4-view .toggle-group {
       display: flex;
-      gap: 0.7em;
+      gap: 8px;
     }
 
 
@@ -2755,9 +2757,9 @@
       border: 2px solid #cbd5e1;
       background: #f8fafc;
       border-radius: 9px;
-      padding: 0.42em 0.6em;
+      padding: 6px 8px;
       font-family: inherit;
-      font-size: clamp(10px, 1.05cqw, 16px);
+      font-size: 13px;
       font-weight: 700;
       color: #334155;
       cursor: pointer;
@@ -2782,13 +2784,14 @@
     #round-4-view .fix-input {
       width: 100%;
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(10.5px, 1.12cqw, 17px);
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 0.42em 0.7em;
+      padding: 6px 9px;
       border: 2px solid #fca5a5;
       border-radius: 8px;
       outline: none;
       background: #fff;
+      flex-shrink: 0;
     }
 
 
@@ -2797,38 +2800,40 @@
 
     /* Task 2 Steps */
     #round-4-view .step-prompt {
-      font-size: clamp(9.5px, 1.0cqw, 15.5px);
-      line-height: 1.42;
+      font-size: 11.5px;
+      line-height: 1.32;
       color: #1e293b;
       font-weight: 500;
+      flex-shrink: 0;
     }
 
 
     #round-4-view .step-code-block {
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(9.5px, 1.02cqw, 15.5px);
+      font-size: 11.5px;
       font-weight: 700;
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
       border-radius: 8px;
-      padding: 0.42em 0.75em;
+      padding: 5px 8px;
       color: #0f172a;
-      line-height: 1.42;
+      line-height: 1.34;
+      flex-shrink: 0;
     }
 
 
     #round-4-view .code-editor {
       width: 100%;
-      flex: 1;
-      min-height: clamp(44px, 5.6cqw, 84px);
+      flex: 1 1 auto;
+      min-height: 46px;
       background: #ffffff;
       border: 2px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 0.48em 0.7em;
+      border-radius: 9px;
+      padding: 6px 9px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(10px, 1.06cqw, 16px);
+      font-size: 12px;
       font-weight: 600;
-      line-height: 1.45;
+      line-height: 1.36;
       color: #0f172a;
       resize: none;
       outline: none;
@@ -2841,17 +2846,19 @@
 
     #round-4-view .action-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6em;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
 
     #round-4-view .inline-feedback {
-      flex: 1;
-      font-size: clamp(8.5px, 0.92cqw, 14px);
+      width: 100%;
+      font-size: 11.5px;
+      line-height: 1.26;
       font-weight: 700;
-      min-height: 1.2em;
+      min-height: 15px;
     }
 
 
@@ -2861,16 +2868,17 @@
 
 
     #round-4-view .primary-btn {
+      align-self: flex-end;
       background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
-      border: 2.5px solid #14532d;
+      border: 2px solid #14532d;
       border-radius: 10px;
-      padding: 0.45em 1.15em;
+      padding: 6px 14px;
       font-family: inherit;
-      font-size: clamp(9.5px, 1.0cqw, 15.5px);
+      font-size: 12.5px;
       font-weight: 800;
       color: #ffffff;
       cursor: pointer;
-      box-shadow: 0 3px 0 #14532d, 0 5px 12px rgba(20, 83, 45, 0.25);
+      box-shadow: 0 3px 0 #14532d, 0 4px 10px rgba(20, 83, 45, 0.22);
       white-space: nowrap;
       transition: transform 0.1s ease, filter 0.15s ease;
     }
@@ -2885,6 +2893,98 @@
     #round-4-view .primary-btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+
+
+    /* Task 1 Ready-to-Load Frame */
+    #round-4-view .r4-ready-msg {
+      background: linear-gradient(180deg, #ecfdf5 0%, #dcfce7 100%);
+      border: 1.5px solid #86efac;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      line-height: 1.38;
+      font-weight: 700;
+      color: #166534;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    #round-4-view .r4-crates-showcase {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      align-items: center;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 8px;
+    }
+
+    #round-4-view .r4-crate-preview-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #fffdf7;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 6px 4px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    #round-4-view .r4-crate-preview-item.is-loaded {
+      opacity: 0.28;
+      transform: scale(0.9);
+    }
+
+    #round-4-view .r4-crate-img-wrap {
+      width: 60px;
+      height: 60px;
+      overflow: hidden;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    #round-4-view .r4-crate-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.18);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    #round-4-view .r4-crate-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #15803d;
+      background: #dcfce7;
+      border-radius: 999px;
+      padding: 1px 7px;
+      white-space: nowrap;
+    }
+
+    #round-4-view .r4-load-action {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    #round-4-view .r4-load-btn {
+      width: 100%;
+      text-align: center;
+      padding: 7px 14px;
+      font-size: 13px;
     }
 
 
@@ -3157,6 +3257,178 @@
       pointer-events: none;
       filter: grayscale(0.25);
       opacity: 0.82;
+    }
+
+    /* ===== UNIFIED TOP HUD BAR ACROSS ROUNDS 1-4 ===== */
+    .stage-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      height: 55px;
+      z-index: 28;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .stage-hud-bar {
+      pointer-events: auto;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #fffdf5 0%, #f5ebd1 100%);
+      border: 2.5px solid #8b5a2b;
+      border-radius: 999px;
+      padding: 0 10px 0 16px;
+      box-shadow: 0 4px 12px rgba(62, 39, 18, 0.22), inset 0 1px 0 #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #4b3319;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .stage-hud-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .stage-hud-brand {
+      color: #2f5e16;
+      font-weight: 900;
+      font-size: 14.5px;
+      letter-spacing: 0.2px;
+    }
+
+    .stage-hud-sep {
+      color: #cbb089;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .stage-hud-round-pill {
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(180deg, #65a30d 0%, #3f7818 100%);
+      color: #ffffff;
+      border: 2px solid #7c4a21;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+    }
+
+    .stage-hud-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .stage-hud-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .stage-hud-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      border-radius: 999px;
+      padding: 3px 10px;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+
+    .stage-hud-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 999px;
+      padding: 3px 10px;
+      color: #065f46;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+
+    .stage-hud-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 2px;
+    }
+
+    .stage-icon-btn {
+      pointer-events: auto;
+      background: linear-gradient(180deg, #fffdf8 0%, #efe0c2 100%);
+      border: 2px solid #8b5a2b;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      color: #4b3319;
+      box-shadow: 0 2px 5px rgba(62, 39, 18, 0.18);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .stage-icon-btn:hover {
+      transform: translateY(-1px);
+      background: #fff8e6;
+    }
+
+    .stage-icon-btn:active {
+      transform: translateY(1px);
+    }
+
+    .r1-hud-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      font-size: 14px;
+      line-height: 1;
+      margin-right: 2px;
+    }
+
+    .r1-hud-progress {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid #d4bf94;
+      border-radius: 12px;
+      padding: 3px 9px;
+      min-width: 215px;
+    }
+
+    .r1-hud-progress .r1-progress-track {
+      height: 6px;
+      margin-bottom: 2px;
+    }
+
+    .r1-hud-progress .r1-stage-labels {
+      font-size: 10px;
+      gap: 3px;
     }
 
     /* ===== OFFICIAL GOOGLE SIGN-IN BUTTON ===== */
@@ -3616,17 +3888,32 @@
         id="btn-start"
         type="button"
         class="overlay-btn"
-        aria-label="Bắt đầu chơi"
-        title="Bắt đầu chơi"
-      ></button>
+        aria-label="Đăng nhập"
+        title="Đăng nhập"
+      >ĐĂNG NHẬP</button>
 
-      <button
-        id="btn-guide"
-        type="button"
-        class="overlay-btn"
-        aria-label="Hướng dẫn"
-        title="Hướng dẫn"
-      ></button>
+      <div class="login-guide-mask" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÀN HÌNH TRUNG GIAN: HÀNH TRÌNH 4 VÒNG CHƠI -->
+  <section id="screen-journey" class="login-stage-wrap hidden">
+    <div class="login-stage journey-stage">
+      <div id="journey-scale-layer" class="stage-scale-layer login-scale-layer" data-base-w="1365" data-base-h="768">
+        <img
+          src="/assets/aistudio/Gemini_Generated_Image_bw1x8pbw1x8pbw1x_013b9050.png"
+          alt="Hành trình 4 vòng chơi Nông Trại Dữ Liệu Xanh"
+          class="login-bg-img"
+          draggable="false"
+        />
+        <button
+          id="btn-enter-round1"
+          type="button"
+          class="overlay-btn journey-start-btn"
+          aria-label="Bắt đầu vòng 1"
+          title="Bắt đầu vòng 1"
+        ></button>
       </div>
     </div>
   </section>
@@ -3798,36 +4085,49 @@
             </div>
           </div>
 
-          <!-- Thanh HUD trên cùng -->
-          <div class="r1-hud">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <div class="r1-game-title">NÔNG TRẠI DỮ LIỆU XANH</div>
-              <div class="r1-pill r1-pill-round">VÒNG 1/4</div>
-              <div id="r1-hud-timer" class="r1-pill r1-pill-cream round-hud-timer" title="Thời gian còn lại Vòng 1">
-                ⏱️ <span id="r1-hud-timer-text">02:00</span>
+          <!-- Thanh HUD trên cùng (đồng bộ 4 vòng) -->
+          <div class="stage-hud-top">
+            <div class="stage-hud-bar">
+              <div class="stage-hud-left">
+                <span class="stage-hud-brand">🌿 NÔNG TRẠI DỮ LIỆU XANH</span>
+                <span class="stage-hud-sep">|</span>
+                <span class="stage-hud-round-pill">VÒNG 1/4: ƯƠM MẦM XANH</span>
               </div>
-              <div class="r1-pill r1-pill-cream">
-                Điểm: <span id="r1-score">0</span> <span class="text-amber-500">★</span>
-              </div>
-              <div class="r1-pill r1-pill-cream" aria-label="Số sao đạt được">
-                <span id="r1-star-1" class="r1-star">★</span>
-                <span id="r1-star-2" class="r1-star">★</span>
-                <span id="r1-star-3" class="r1-star">★</span>
-              </div>
-            </div>
-
-            <div class="r1-progress-card">
-              <div class="r1-progress-track">
-                <div id="r1-progress-fill" class="r1-progress-fill"></div>
-              </div>
-              <div class="r1-stage-labels">
-                <span id="r1-lbl-0" class="active">🌱 Mầm non</span>
-                <span>→</span>
-                <span id="r1-lbl-1">🌿 Cây con</span>
-                <span>→</span>
-                <span id="r1-lbl-2">🌸 Ra hoa</span>
-                <span>→</span>
-                <span id="r1-lbl-3">🍎 Trĩu quả</span>
+              <div class="stage-hud-right">
+                <div class="r1-hud-stars" aria-label="Số sao đạt được">
+                  <span id="r1-star-1" class="r1-star">★</span>
+                  <span id="r1-star-2" class="r1-star">★</span>
+                  <span id="r1-star-3" class="r1-star">★</span>
+                </div>
+                <div class="r1-hud-progress">
+                  <div class="r1-progress-track">
+                    <div id="r1-progress-fill" class="r1-progress-fill"></div>
+                  </div>
+                  <div class="r1-stage-labels">
+                    <span id="r1-lbl-0" class="active">🌱 Mầm non</span>
+                    <span>→</span>
+                    <span id="r1-lbl-1">🌿 Cây con</span>
+                    <span>→</span>
+                    <span id="r1-lbl-2">🌸 Ra hoa</span>
+                    <span>→</span>
+                    <span id="r1-lbl-3">🍎 Trĩu quả</span>
+                  </div>
+                </div>
+                <span class="stage-hud-sep">|</span>
+                <div class="stage-hud-score">
+                  <span>Điểm: <strong id="r1-score">0</strong> ⭐</span>
+                </div>
+                <div id="r1-hud-timer" class="stage-hud-timer round-hud-timer" title="Thời gian còn lại Vòng 1">
+                  <span>⏱️</span>
+                  <strong id="r1-hud-timer-text">02:00</strong>
+                </div>
+                <div class="stage-hud-actions">
+                  <button id="r1-btn-sound" class="stage-icon-btn" type="button" title="Bật/tắt âm thanh">
+                    <span id="r1-sound-icon">🔊</span>
+                  </button>
+                  <button id="r1-btn-help" class="stage-icon-btn" type="button" title="Hướng dẫn chơi">?</button>
+                  <button id="r1-btn-reset" class="stage-icon-btn" type="button" title="Chơi lại vòng 1">↻</button>
+                </div>
               </div>
             </div>
           </div>
@@ -3940,30 +4240,38 @@
 
           <div id="r2-toast" class="r2-toast" role="status" aria-live="polite"></div>
 
-          <div class="r2-hud-pill">
-            <div id="r2-hud-timer" class="r2-hud-item round-hud-timer" title="Thời gian còn lại Vòng 2">
-              <span>⏱️</span>
-              <span id="r2-hud-timer-text">03:00</span>
+          <div class="stage-hud-top">
+            <div class="stage-hud-bar">
+              <div class="stage-hud-left">
+                <span class="stage-hud-brand">🌿 NÔNG TRẠI DỮ LIỆU XANH</span>
+                <span class="stage-hud-sep">|</span>
+                <span class="stage-hud-round-pill">VÒNG 2/4: THU HOẠCH QUẢ</span>
+              </div>
+              <div class="stage-hud-right">
+                <div class="stage-hud-item">
+                  <span>🎯 Mục tiêu: <strong id="r2-hud-target">9 quả</strong></span>
+                </div>
+                <span class="stage-hud-sep">|</span>
+                <div class="stage-hud-item">
+                  <span>Đúng ngay: <strong id="r2-hud-first-try" style="color:#15803d;">0/9</strong></span>
+                </div>
+                <span class="stage-hud-sep">|</span>
+                <div class="stage-hud-score">
+                  <span>Điểm: <strong id="r2-hud-score">0</strong> ⭐</span>
+                </div>
+                <div id="r2-hud-timer" class="stage-hud-timer round-hud-timer" title="Thời gian còn lại Vòng 2">
+                  <span>⏱️</span>
+                  <strong id="r2-hud-timer-text">03:00</strong>
+                </div>
+                <div class="stage-hud-actions">
+                  <button id="r2-btn-sound" class="stage-icon-btn" type="button" title="Bật/tắt âm thanh">
+                    <span id="r2-sound-icon">🔊</span>
+                  </button>
+                  <button id="r2-btn-help" class="stage-icon-btn" type="button" title="Hướng dẫn chơi">?</button>
+                  <button id="r2-btn-reset" class="stage-icon-btn" type="button" title="Chơi lại vòng 2">↻</button>
+                </div>
+              </div>
             </div>
-            <span class="r2-hud-sep"></span>
-            <div class="r2-hud-item">
-              <span>Điểm:</span>
-              <span id="r2-hud-score" style="color:#d97706;">0</span>
-              <span>⭐</span>
-            </div>
-            <span class="r2-hud-sep"></span>
-            <div class="r2-hud-item">
-              <span>Mục tiêu:</span>
-              <span id="r2-hud-target">9 quả</span>
-            </div>
-            <span class="r2-hud-sep"></span>
-            <div class="r2-hud-item">
-              <span>Đúng ngay:</span>
-              <span id="r2-hud-first-try" style="color:#2b8a3e;">0/9</span>
-            </div>
-            <button id="r2-btn-sound" class="r2-sound-btn" type="button" title="Bật/tắt âm thanh">
-              <span id="r2-sound-icon">🔊</span>
-            </button>
           </div>
 
           <div id="r2-apples-layer"></div>
@@ -4058,24 +4366,31 @@
     <canvas id="beltCanvas"></canvas>
 
     <!-- Top HUD -->
-    <div class="hud-top">
-      <div class="hud-pill">
-        <span class="hud-title-green">NÔNG TRẠI DỮ LIỆU XANH</span>
-        <span class="hud-sep">|</span>
-        <span>VÒNG 3/4: XƯỞNG DÁN NHÃN</span>
-      </div>
-
-      <div class="hud-actions">
-        <div class="hud-pill">
-          <span>Đã dán: <strong id="hudDone">0</strong> / 5 thùng</span>
-          <span class="hud-sep">|</span>
-          <span>Điểm: <strong id="hudScore">0</strong> ⭐</span>
-          <span class="hud-sep">|</span>
-          <span id="r3-hudTimer-wrap" class="round-hud-timer" title="Thời gian còn lại Vòng 3">⏱️ <strong id="hudTimer">03:00</strong></span>
+    <div class="stage-hud-top">
+      <div class="stage-hud-bar">
+        <div class="stage-hud-left">
+          <span class="stage-hud-brand">🌿 NÔNG TRẠI DỮ LIỆU XANH</span>
+          <span class="stage-hud-sep">|</span>
+          <span class="stage-hud-round-pill">VÒNG 3/4: XƯỞNG DÁN NHÃN</span>
         </div>
-        <button class="icon-btn" id="btnSound" title="Bật/tắt âm thanh">🔊</button>
-        <button class="icon-btn" id="btnHelp" title="Hướng dẫn chơi">?</button>
-        <button class="icon-btn" id="btnReset" title="Chơi lại vòng 3">↻</button>
+        <div class="stage-hud-right">
+          <div class="stage-hud-item">
+            <span>📦 Đã dán: <strong id="hudDone">0</strong> / 5 thùng</span>
+          </div>
+          <span class="stage-hud-sep">|</span>
+          <div class="stage-hud-score">
+            <span>Điểm: <strong id="hudScore">0</strong> ⭐</span>
+          </div>
+          <div id="r3-hudTimer-wrap" class="stage-hud-timer round-hud-timer" title="Thời gian còn lại Vòng 3">
+            <span>⏱️</span>
+            <strong id="hudTimer">03:00</strong>
+          </div>
+          <div class="stage-hud-actions">
+            <button class="stage-icon-btn" id="btnSound" type="button" title="Bật/tắt âm thanh">🔊</button>
+            <button class="stage-icon-btn" id="btnHelp" type="button" title="Hướng dẫn chơi">?</button>
+            <button class="stage-icon-btn" id="btnReset" type="button" title="Chơi lại vòng 3">↻</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -4184,28 +4499,35 @@
     <canvas id="r4-fxCanvas"></canvas>
 
     <!-- Top HUD -->
-    <div class="hud-top">
-      <div class="hud-pill">
-        <div>
-          <span class="hud-brand">NÔNG TRẠI DỮ LIỆU XANH</span>
-          <span class="hud-sep">|</span>
-          <span>VÒNG 4/4: TRẠM GIAO HÀNG</span>
+    <div class="stage-hud-top">
+      <div class="stage-hud-bar">
+        <div class="stage-hud-left">
+          <span class="stage-hud-brand">🌿 NÔNG TRẠI DỮ LIỆU XANH</span>
+          <span class="stage-hud-sep">|</span>
+          <span class="stage-hud-round-pill">VÒNG 4/4: TRẠM GIAO HÀNG</span>
         </div>
-        <div class="hud-item">
-          <span>Điểm: <strong id="r4-hudScore">0</strong> ⭐</span>
-          <span class="hud-sep">|</span>
-          <span>✅ <strong id="r4-hudDone">0</strong>/2 Nhiệm vụ hoàn thành</span>
-          <span class="hud-sep">|</span>
-          <span>🏅 Huy hiệu: <strong id="r4-hudBadge">Người Gieo Mầm</strong></span>
-          <span class="hud-sep">|</span>
-          <span id="r4-hudTimer-wrap" class="round-hud-timer" title="Thời gian còn lại Vòng 4">⏱️ <strong id="r4-hudTimer">04:00</strong></span>
+        <div class="stage-hud-right">
+          <div class="stage-hud-item">
+            <span>✅ <strong id="r4-hudDone">0</strong>/2 Nhiệm vụ</span>
+          </div>
+          <span class="stage-hud-sep">|</span>
+          <div class="stage-hud-item">
+            <span>🏅 Huy hiệu: <strong id="r4-hudBadge">Người Gieo Mầm</strong></span>
+          </div>
+          <span class="stage-hud-sep">|</span>
+          <div class="stage-hud-score">
+            <span>Điểm: <strong id="r4-hudScore">0</strong> ⭐</span>
+          </div>
+          <div id="r4-hudTimer-wrap" class="stage-hud-timer round-hud-timer" title="Thời gian còn lại Vòng 4">
+            <span>⏱️</span>
+            <strong id="r4-hudTimer">04:00</strong>
+          </div>
+          <div class="stage-hud-actions">
+            <button class="stage-icon-btn" id="r4-btnSound" type="button" title="Bật/tắt âm thanh">🔊</button>
+            <button class="stage-icon-btn" id="r4-btnHelp" type="button" title="Hướng dẫn chơi">?</button>
+            <button class="stage-icon-btn" id="r4-btnReset" type="button" title="Chơi lại vòng 4">↻</button>
+          </div>
         </div>
-      </div>
-
-      <div class="hud-btns">
-        <button class="icon-btn" id="r4-btnSound" title="Bật/tắt âm thanh">🔊</button>
-        <button class="icon-btn" id="r4-btnHelp" title="Hướng dẫn chơi">?</button>
-        <button class="icon-btn" id="r4-btnReset" title="Chơi lại vòng 4">↻</button>
       </div>
     </div>
 
@@ -4566,11 +4888,12 @@
   <script>
     (function () {
       const screenLogin = document.getElementById('screen-login');
+      const screenJourney = document.getElementById('screen-journey');
       const screenGame = document.getElementById('screen-game');
       const inputFullname = document.getElementById('input-fullname');
       const inputClass = document.getElementById('input-class');
       const btnStart = document.getElementById('btn-start');
-      const btnGuide = document.getElementById('btn-guide');
+      const btnEnterRound1 = document.getElementById('btn-enter-round1');
       const btnCloseGuide = document.getElementById('btn-close-guide');
       const btnBackLogin = document.getElementById('btn-back-login');
       const btnRobotPy = document.getElementById('btn-robot-py');
@@ -4860,13 +5183,14 @@
       };
 
       let activePlayerKey = '';
+      let pendingResetForNewPlayer = false;
 
       function startGame() {
         const fullName = inputFullname.value.trim();
         const className = inputClass.value.trim();
 
         if (!fullName) {
-          showToast('Vui lòng nhập Họ và tên của bạn trước khi bắt đầu!');
+          showToast('Vui lòng nhập Họ và tên của bạn trước khi đăng nhập!');
           inputFullname.focus();
           return;
         }
@@ -4877,18 +5201,36 @@
         }
 
         const newPlayerKey = `${fullName.toLowerCase()}||${className.toLowerCase()}`;
-        const shouldResetForNewPlayer = activePlayerKey && activePlayerKey !== newPlayerKey;
+        pendingResetForNewPlayer = Boolean(activePlayerKey && activePlayerKey !== newPlayerKey);
         activePlayerKey = newPlayerKey;
 
         playChime(440, 880);
         displayName.textContent = fullName;
         displayClass.textContent = className;
+        stopGlobalTimer();
         screenLogin.classList.add('hidden');
+        screenGame.classList.add('hidden');
+        if (screenJourney) {
+          screenJourney.classList.remove('hidden');
+        } else {
+          enterRoundsFromJourney();
+          return;
+        }
+        if (typeof window.updateResponsiveStages === 'function') {
+          window.updateResponsiveStages();
+          requestAnimationFrame(window.updateResponsiveStages);
+        }
+      }
+
+      function enterRoundsFromJourney() {
+        playChime(440, 880);
+        if (screenJourney) screenJourney.classList.add('hidden');
         screenGame.classList.remove('hidden');
-        if (shouldResetForNewPlayer && typeof window.resetAllGameProgress === 'function') {
+        if (pendingResetForNewPlayer && typeof window.resetAllGameProgress === 'function') {
+          pendingResetForNewPlayer = false;
           window.resetAllGameProgress();
         } else {
-          startGlobalTimer();
+          setRound(1);
         }
         if (typeof window.updateResponsiveStages === 'function') {
           window.updateResponsiveStages();
@@ -5430,6 +5772,8 @@
 
       function syncSoundUI() {
         btnSound.textContent = soundEnabled ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+        const r1SndIcon = document.getElementById('r1-sound-icon');
+        if (r1SndIcon) r1SndIcon.textContent = soundEnabled ? '🔊' : '🔇';
         const r2SndIcon = document.getElementById('r2-sound-icon');
         if (r2SndIcon) r2SndIcon.textContent = soundEnabled ? '🔊' : '🔇';
       }
@@ -5440,7 +5784,34 @@
         if (soundEnabled) playChime(600, 760);
       });
 
+      const r1BtnSound = document.getElementById('r1-btn-sound');
+      const r1BtnHelp = document.getElementById('r1-btn-help');
+      const r1BtnReset = document.getElementById('r1-btn-reset');
+      if (r1BtnSound) {
+        r1BtnSound.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          syncSoundUI();
+          if (soundEnabled) playChime(600, 760);
+        });
+      }
+      if (r1BtnHelp) {
+        r1BtnHelp.addEventListener('click', () => {
+          playChime(480, 640);
+          guideModal.classList.remove('hidden');
+        });
+      }
+      if (r1BtnReset) {
+        r1BtnReset.addEventListener('click', () => {
+          playChime(520, 680);
+          resetRound1();
+        });
+      }
+
       btnStart.addEventListener('click', startGame);
+
+      if (btnEnterRound1) {
+        btnEnterRound1.addEventListener('click', enterRoundsFromJourney);
+      }
 
       [inputFullname, inputClass].forEach((inp) => {
         inp.addEventListener('keydown', (e) => {
@@ -5448,11 +5819,6 @@
             startGame();
           }
         });
-      });
-
-      btnGuide.addEventListener('click', () => {
-        playChime(480, 640);
-        guideModal.classList.remove('hidden');
       });
 
       btnCloseGuide.addEventListener('click', () => {
@@ -5468,6 +5834,7 @@
       btnBackLogin.addEventListener('click', () => {
         stopGlobalTimer();
         screenGame.classList.add('hidden');
+        if (screenJourney) screenJourney.classList.add('hidden');
         screenLogin.classList.remove('hidden');
         if (typeof window.updateResponsiveStages === 'function') {
           window.updateResponsiveStages();
@@ -6012,6 +6379,21 @@
         if (soundEnabled) playR2Tone('correct');
       });
 
+      const r2BtnHelp = document.getElementById('r2-btn-help');
+      const r2BtnReset = document.getElementById('r2-btn-reset');
+      if (r2BtnHelp) {
+        r2BtnHelp.addEventListener('click', () => {
+          playChime(480, 640);
+          guideModal.classList.remove('hidden');
+        });
+      }
+      if (r2BtnReset) {
+        r2BtnReset.addEventListener('click', () => {
+          playR2Tone('correct');
+          resetRound2();
+        });
+      }
+
       resetRound2();
 
       // Hiệu ứng lá rơi nhẹ nhàng từ tán các cây trên ảnh (không rơi loạn xạ)
@@ -6381,6 +6763,62 @@
       let beltSpeed = 0.00055; // subtle continuous belt movement; speeds up when crates glide
       let audioCtx = null;
 
+      const R3_CRATE_IMG_URL = '/assets/aistudio/image_0da518a7.png';
+      const r3CrateImg = new Image();
+      let r3CrateSpriteCanvas = null;
+
+      function buildR3CrateSprite(img) {
+        try {
+          const w = img.naturalWidth || 295;
+          const h = img.naturalHeight || 212;
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const g = c.getContext('2d');
+          const sx = w / 295;
+          const sy = h / 212;
+
+          // Clip tightly around the wooden crate + oranges/leaves silhouette (strips outer scenery & static dashed glow)
+          const poly = [
+            [17, 61], [19, 173], [108, 204], [277, 173], [277, 63],
+            [241, 51], [243, 30], [224, 28], [212, 38], [204, 27], [193, 33],
+            [196, 10], [167, 10], [148, 23], [138, 33], [125, 30], [106, 36],
+            [92, 34], [84, 24], [63, 23], [46, 28], [55, 45], [46, 55]
+          ];
+          g.save();
+          g.beginPath();
+          poly.forEach(([px, py], idx) => {
+            if (idx === 0) g.moveTo(px * sx, py * sy);
+            else g.lineTo(px * sx, py * sy);
+          });
+          g.closePath();
+          g.clip();
+          g.drawImage(img, 0, 0, w, h);
+
+          // Cover hardcoded "CamCamCam" sticker & corner brackets cleanly with blank cream label
+          g.save();
+          g.transform(1, -0.151, 0, 1, 191.5 * sx, 128.8 * sy);
+          const lw = 144 * sx;
+          const lh = 46 * sy;
+          g.fillStyle = '#f5efe0';
+          g.strokeStyle = '#b5895a';
+          g.lineWidth = 2 * sx;
+          roundRect(g, -lw / 2, -lh / 2, lw, lh, 7 * sx);
+          g.fill();
+          g.stroke();
+          g.restore();
+
+          g.restore();
+          r3CrateSpriteCanvas = c;
+        } catch (e) {
+          r3CrateSpriteCanvas = null;
+        }
+      }
+
+      r3CrateImg.addEventListener('load', () => buildR3CrateSprite(r3CrateImg));
+      r3CrateImg.src = R3_CRATE_IMG_URL;
+      if (r3CrateImg.complete && r3CrateImg.naturalWidth > 0) buildR3CrateSprite(r3CrateImg);
+
       // --- DOM Refs ---
       const stage = document.getElementById('stage');
       const canvas = document.getElementById('beltCanvas');
@@ -6618,7 +7056,7 @@
         });
       }
 
-      // Draw a 3D-styled wooden orange crate at belt position u
+      // Draw attached wooden orange crate sprite at belt position u with live updating slanted label
       function drawCrate(crate, W, H, timeSec) {
         if (crate.u < -0.18 || crate.u > 0.80) return;
 
@@ -6629,6 +7067,10 @@
 
         const cw = 0.135 * W * s;
         const ch = 0.132 * H * s;
+        const drawW = cw * 1.12;
+        const drawH = drawW * (212 / 295);
+        const x0 = -drawW * 0.49;
+        const y0 = ch * 0.49 - drawH * 0.96;
 
         ctx.save();
         // Fade out gently before reaching Robot Py's hat/hand on the right
@@ -6646,141 +7088,120 @@
         ctx.ellipse(0, ch * 0.52, cw * 0.48, ch * 0.12, -0.18, 0, Math.PI * 2);
         ctx.fill();
 
-        // Active glowing dashed highlight
+        // Active glowing dashed highlight hugging the crate contour
         if (crate.status === 'active') {
           ctx.save();
           ctx.strokeStyle = '#fde047';
-          ctx.lineWidth = 3.5;
+          ctx.lineWidth = 3.2;
           ctx.setLineDash([8, 6]);
           ctx.lineDashOffset = -timeSec * 24;
           ctx.shadowColor = '#facc15';
           ctx.shadowBlur = 14;
-          roundRect(ctx, -cw * 0.54, -ch * 0.54, cw * 1.08, ch * 1.08, 12);
+          const glowPts = [
+            [14 / 295, 59 / 212],
+            [16 / 295, 175 / 212],
+            [108 / 295, 207 / 212],
+            [280 / 295, 175 / 212],
+            [280 / 295, 61 / 212],
+            [240 / 295, 48 / 212],
+            [172 / 295, 26 / 212],
+            [50 / 295, 50 / 212]
+          ];
+          ctx.beginPath();
+          glowPts.forEach(([gx, gy], idx) => {
+            const px = x0 + gx * drawW;
+            const py = y0 + gy * drawH;
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.closePath();
           ctx.stroke();
           ctx.restore();
         }
 
-        // Back rim & oranges inside crate
-        const orangePositions = [
-          { dx: -0.28, dy: -0.44, r: 0.145, color: '#fb923c' },
-          { dx: -0.06, dy: -0.48, r: 0.15,  color: '#f97316' },
-          { dx:  0.17, dy: -0.46, r: 0.145, color: '#fb923c' },
-          { dx:  0.31, dy: -0.39, r: 0.135, color: '#84cc16' }, // fresh green lime/orange accent
-          { dx: -0.18, dy: -0.35, r: 0.155, color: '#ea580c' },
-          { dx:  0.07, dy: -0.36, r: 0.155, color: '#f97316' },
-          { dx:  0.26, dy: -0.32, r: 0.14,  color: '#ea580c' }
-        ];
+        const sprite = r3CrateSpriteCanvas || (r3CrateImg.complete && r3CrateImg.naturalWidth > 0 ? r3CrateImg : null);
+        if (sprite) {
+          ctx.drawImage(sprite, x0, y0, drawW, drawH);
 
-        orangePositions.forEach((o) => {
-          const ox = o.dx * cw;
-          const oy = o.dy * ch;
-          const or = o.r * cw;
-          ctx.beginPath();
-          ctx.arc(ox, oy, or, 0, Math.PI * 2);
-          const og = ctx.createRadialGradient(ox - or * 0.3, oy - or * 0.3, or * 0.1, ox, oy, or);
-          og.addColorStop(0, '#fed7aa');
-          og.addColorStop(0.35, o.color);
-          og.addColorStop(1, '#9a3412');
-          ctx.fillStyle = o.color === '#84cc16' ? '#65a30d' : og;
-          ctx.fill();
-          ctx.lineWidth = 1.5;
-          ctx.strokeStyle = '#7c2d12';
-          ctx.stroke();
+          // Live slanted label sticker matching the crate's isometric front face
+          const sx = x0 + drawW * (191.5 / 295);
+          const sy = y0 + drawH * (128.8 / 212);
+          const lw = drawW * (140 / 295);
+          const lh = drawH * (42 / 212);
 
-          // Tiny green leaf
-          ctx.beginPath();
-          ctx.ellipse(ox + or * 0.18, oy - or * 0.85, or * 0.28, or * 0.13, -0.4, 0, Math.PI * 2);
-          ctx.fillStyle = '#22c55e';
-          ctx.fill();
-        });
+          ctx.save();
+          ctx.transform(1, -0.151, 0, 1, sx, sy);
 
-        // Crate wooden front box
-        const bx = -cw * 0.5;
-        const by = -ch * 0.34;
-        const bw = cw;
-        const bh = ch * 0.84;
-
-        const woodGrad = ctx.createLinearGradient(bx, by, bx, by + bh);
-        woodGrad.addColorStop(0, '#d69e66');
-        woodGrad.addColorStop(1, '#a96f3c');
-        ctx.fillStyle = woodGrad;
-        ctx.strokeStyle = '#5c3a1b';
-        ctx.lineWidth = 2.2;
-        roundRect(ctx, bx, by, bw, bh, 7);
-        ctx.fill();
-        ctx.stroke();
-
-        // Horizontal wood plank lines
-        ctx.strokeStyle = 'rgba(92, 58, 27, 0.45)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(bx + 3, by + bh * 0.34);
-        ctx.lineTo(bx + bw - 3, by + bh * 0.34);
-        ctx.moveTo(bx + 3, by + bh * 0.68);
-        ctx.lineTo(bx + bw - 3, by + bh * 0.68);
-        ctx.stroke();
-
-        // Label sticker on crate
-        const lw = bw * 0.76;
-        const lh = bh * 0.42;
-        const lx = -lw * 0.5;
-        const ly = by + bh * 0.24;
-
-        ctx.fillStyle = crate.status === 'done' ? '#fffef9' : 'rgba(255, 250, 240, 0.92)';
-        ctx.strokeStyle = crate.status === 'done' ? '#16a34a' : '#9a6b3e';
-        ctx.lineWidth = crate.status === 'done' ? 2.2 : 1.5;
-        roundRect(ctx, lx, ly, lw, lh, 6);
-        ctx.fill();
-        ctx.stroke();
-
-        // Label text
-        const displayLabel = crate.status === 'done'
-          ? crate.target
-          : (crate.status === 'active' ? (crate.previewText || '? ? ?') : 'Chờ dán...');
-        ctx.fillStyle = crate.status === 'done'
-          ? '#1e293b'
-          : (crate.previewText ? '#b45309' : '#94a3b8');
-        ctx.font = `800 ${Math.max(10, Math.round(cw * 0.115))}px "JetBrains Mono", monospace`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(displayLabel, 0, ly + lh * 0.52, lw - 8);
-
-        // Expression mini tag if done
-        if (crate.status === 'done' && crate.usedExpr) {
-          const tw = bw * 0.68;
-          const th = bh * 0.22;
-          ctx.fillStyle = '#fef3c7';
-          ctx.strokeStyle = '#9a6b3e';
-          ctx.lineWidth = 1.2;
-          roundRect(ctx, -tw * 0.5, by + bh * 0.72, tw, th, 4);
+          ctx.fillStyle = crate.status === 'done' ? '#fffef9' : 'rgba(255, 250, 240, 0.96)';
+          ctx.strokeStyle = crate.status === 'done' ? '#16a34a' : '#9a6b3e';
+          ctx.lineWidth = crate.status === 'done' ? 2.2 : 1.5;
+          roundRect(ctx, -lw * 0.5, -lh * 0.5, lw, lh, 6);
           ctx.fill();
           ctx.stroke();
-          ctx.fillStyle = '#4d2e11';
-          ctx.font = `700 ${Math.max(8, Math.round(cw * 0.08))}px "JetBrains Mono", monospace`;
-          ctx.fillText(crate.usedExpr, 0, by + bh * 0.83, tw - 6);
-        }
 
-        // Green checkmark badge if done
-        if (crate.status === 'done') {
-          const rx = bx + bw - cw * 0.06;
-          const ry = by + ch * 0.04;
-          const rr = cw * 0.11;
-          ctx.beginPath();
-          ctx.arc(rx, ry, rr, 0, Math.PI * 2);
-          ctx.fillStyle = '#22c55e';
+          const displayLabel = crate.status === 'done'
+            ? crate.target
+            : (crate.status === 'active' ? (crate.previewText || '? ? ?') : 'Chờ dán...');
+          ctx.fillStyle = crate.status === 'done'
+            ? '#1e293b'
+            : (crate.previewText ? '#b45309' : '#94a3b8');
+          ctx.font = `800 ${Math.max(10, Math.round(cw * 0.112))}px "JetBrains Mono", monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(displayLabel, 0, lh * 0.04, lw - 10);
+
+          // Expression mini tag if done
+          if (crate.status === 'done' && crate.usedExpr) {
+            const tw = lw * 0.88;
+            const th = lh * 0.52;
+            const ty = lh * 0.5 + th * 0.16;
+            ctx.fillStyle = '#fef3c7';
+            ctx.strokeStyle = '#9a6b3e';
+            ctx.lineWidth = 1.2;
+            roundRect(ctx, -tw * 0.5, ty, tw, th, 4);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#4d2e11';
+            ctx.font = `700 ${Math.max(8, Math.round(cw * 0.076))}px "JetBrains Mono", monospace`;
+            ctx.fillText(crate.usedExpr, 0, ty + th * 0.52, tw - 6);
+          }
+
+          ctx.restore();
+
+          // Green checkmark badge if done
+          if (crate.status === 'done') {
+            const rx = x0 + drawW * 0.90;
+            const ry = y0 + drawH * 0.31;
+            const rr = cw * 0.105;
+            ctx.beginPath();
+            ctx.arc(rx, ry, rr, 0, Math.PI * 2);
+            ctx.fillStyle = '#22c55e';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(rx - rr * 0.42, ry);
+            ctx.lineTo(rx - rr * 0.1, ry + rr * 0.35);
+            ctx.lineTo(rx + rr * 0.45, ry - rr * 0.35);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+          }
+        } else {
+          // Instant fallback before crate image finishes loading
+          const bx = -cw * 0.5;
+          const by = -ch * 0.34;
+          const bw = cw;
+          const bh = ch * 0.84;
+          ctx.fillStyle = '#c88d55';
+          ctx.strokeStyle = '#5c3a1b';
+          ctx.lineWidth = 2.2;
+          roundRect(ctx, bx, by, bw, bh, 7);
           ctx.fill();
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = '#ffffff';
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(rx - rr * 0.42, ry);
-          ctx.lineTo(rx - rr * 0.1, ry + rr * 0.35);
-          ctx.lineTo(rx + rr * 0.45, ry - rr * 0.35);
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 2.5;
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
           ctx.stroke();
         }
 
@@ -6866,7 +7287,7 @@
         if (activeCrate && activeCrate.status === 'active' && !isAnimatingTransition && activeCrate.u <= 0.70 && activeCrate.u >= 0.12) {
           const pt = getBeltPoint(activeCrate.u);
           targetBubble.style.left = `${pt.x * 100}%`;
-          targetBubble.style.top = `${(pt.midY - 0.165 * pt.scale) * 100}%`;
+          targetBubble.style.top = `${(pt.midY - 0.182 * pt.scale) * 100}%`;
           targetBubble.style.opacity = '1';
           targetValue.textContent = `“${activeCrate.target}”`;
         } else {
@@ -7319,7 +7740,75 @@
       let audioCtx = null;
 
       let flyingCrates = [];
+      let placedCratesOnTruck = [];
       let exhaustPuffs = [];
+      let onCratesLoadedCallback = null;
+
+      const CRATE_IMG_URL = '/assets/aistudio/Gemini_Generated_Image_8sr6x08sr6x08sr6_1b45efbe.png';
+      const crateImg = new Image();
+      let crateSpriteCanvas = null;
+
+      function buildTransparentCrateSprite(img) {
+        try {
+          const size = 256;
+          const c = document.createElement('canvas');
+          c.width = size;
+          c.height = size;
+          const g = c.getContext('2d', { willReadFrequently: true });
+          g.drawImage(img, 0, 0, size, size);
+          const imgData = g.getImageData(0, 0, size, size);
+          const d = imgData.data;
+          const bgR = d[0], bgG = d[1], bgB = d[2];
+          const isBgLike = (idx) => {
+            const r = d[idx], gCol = d[idx + 1], b = d[idx + 2];
+            const dist = Math.abs(r - bgR) + Math.abs(gCol - bgG) + Math.abs(b - bgB);
+            return dist < 75 || (r > 195 && gCol > 188 && b > 176 && (r - b) < 32);
+          };
+          const visited = new Uint8Array(size * size);
+          const queue = new Int32Array(size * size);
+          let head = 0, tail = 0;
+          for (let x = 0; x < size; x++) {
+            queue[tail++] = x;
+            visited[x] = 1;
+            const bot = (size - 1) * size + x;
+            queue[tail++] = bot;
+            visited[bot] = 1;
+          }
+          for (let y = 1; y < size - 1; y++) {
+            const left = y * size;
+            queue[tail++] = left;
+            visited[left] = 1;
+            const right = y * size + (size - 1);
+            queue[tail++] = right;
+            visited[right] = 1;
+          }
+          while (head < tail) {
+            const p = queue[head++];
+            const idx = p * 4;
+            if (!isBgLike(idx)) continue;
+            d[idx + 3] = 0;
+            const x = p % size;
+            const y = (p - x) / size;
+            if (x > 0 && !visited[p - 1]) { visited[p - 1] = 1; queue[tail++] = p - 1; }
+            if (x + 1 < size && !visited[p + 1]) { visited[p + 1] = 1; queue[tail++] = p + 1; }
+            if (y > 0 && !visited[p - size]) { visited[p - size] = 1; queue[tail++] = p - size; }
+            if (y + 1 < size && !visited[p + size]) { visited[p + size] = 1; queue[tail++] = p + size; }
+          }
+          for (let y = Math.floor(size * 0.85); y < size; y++) {
+            for (let x = Math.floor(size * 0.85); x < size; x++) {
+              d[(y * size + x) * 4 + 3] = 0;
+            }
+          }
+          g.putImageData(imgData, 0, 0);
+          crateSpriteCanvas = c;
+        } catch (e) {
+          crateSpriteCanvas = null;
+        }
+      }
+
+      crateImg.addEventListener('load', () => buildTransparentCrateSprite(crateImg));
+      crateImg.src = CRATE_IMG_URL;
+      if (crateImg.complete && crateImg.naturalWidth > 0) buildTransparentCrateSprite(crateImg);
 
       // --- DOM Refs ---
       const stage = document.getElementById('r4-stage');
@@ -7461,14 +7950,46 @@
       }
 
       // --- FX Animation ---
-      function triggerPushCratesToTruck() {
-        flyingCrates = [0, 1, 2, 3].map((i) => ({
-          progress: -i * 0.18,
-          startX: 0.36 + (i % 2) * 0.14,
-          startY: 0.42 + Math.floor(i / 2) * 0.14,
-          endX: 0.72 + (i % 2) * 0.05,
-          endY: 0.62 - Math.floor(i / 2) * 0.04
+      let r4AnimActive = false;
+      let r4RafId = null;
+
+      const TRUCK_CRATE_SLOTS = [
+        { order: 0, endX: 0.720, endY: 0.592 },
+        { order: 1, endX: 0.766, endY: 0.618 },
+        { order: 2, endX: 0.674, endY: 0.625 },
+        { order: 3, endX: 0.722, endY: 0.654 }
+      ];
+
+      function drawCrateSprite(x, y, size) {
+        const sprite = crateSpriteCanvas || (crateImg.complete && crateImg.naturalWidth > 0 ? crateImg : null);
+        if (sprite) {
+          ctx.drawImage(sprite, x - size / 2, y - size / 2, size, size);
+        } else {
+          ctx.fillStyle = '#c88d55';
+          ctx.strokeStyle = '#5c3a1b';
+          ctx.lineWidth = 2.5;
+          ctx.fillRect(x - size * 0.36, y - size * 0.32, size * 0.72, size * 0.64);
+          ctx.strokeRect(x - size * 0.36, y - size * 0.32, size * 0.72, size * 0.64);
+        }
+      }
+
+      function triggerPushCratesToTruck(onDone) {
+        placedCratesOnTruck = [];
+        onCratesLoadedCallback = typeof onDone === 'function' ? onDone : null;
+        flyingCrates = TRUCK_CRATE_SLOTS.map((slot, i) => ({
+          order: slot.order,
+          progress: -i * 0.24,
+          startX: 0.328 + i * 0.078,
+          startY: 0.51,
+          endX: slot.endX,
+          endY: slot.endY,
+          landed: false
         }));
+        r4AnimActive = true;
+        if (!r4RafId) {
+          lastT = performance.now();
+          r4RafId = requestAnimationFrame(animateFX);
+        }
       }
 
       function triggerTruckDeparture() {
@@ -7487,6 +8008,10 @@
 
       let lastT = performance.now();
       function animateFX(now) {
+        if (!r4AnimActive) {
+          r4RafId = null;
+          return;
+        }
         const dt = Math.min(0.05, (now - lastT) / 1000);
         lastT = now;
 
@@ -7498,69 +8023,95 @@
         const pixelScale = dpr * displayScale;
         const backingW = Math.max(1, Math.round(baseW * pixelScale));
         const backingH = Math.max(1, Math.round(baseH * pixelScale));
-        if (fxCanvas.width !== backingW || fxCanvas.height !== backingH) {
-          fxCanvas.width = backingW;
-          fxCanvas.height = backingH;
-        }
-        ctx.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
-        const W = baseW;
-        const H = baseH;
-        ctx.clearRect(0, 0, W, H);
+        if (rect.width > 0 && rect.height > 0) {
+          if (fxCanvas.width !== backingW || fxCanvas.height !== backingH) {
+            fxCanvas.width = backingW;
+            fxCanvas.height = backingH;
+          }
+          ctx.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
+          const W = baseW;
+          const H = baseH;
+          ctx.clearRect(0, 0, W, H);
 
-        if (flyingCrates.length > 0) {
-          let activeAny = false;
-          flyingCrates.forEach((fc) => {
-            fc.progress += dt * 1.15;
-            if (fc.progress < 1.15) activeAny = true;
-            if (fc.progress < 0 || fc.progress > 1.15) return;
-            const t = Math.min(1, fc.progress);
-            const ease = 1 - Math.pow(1 - t, 3);
-            const x = (fc.startX + (fc.endX - fc.startX) * ease) * W;
-            const arc = Math.sin(t * Math.PI) * 0.14 * H;
-            const y = (fc.startY + (fc.endY - fc.startY) * ease) * H - arc;
-            const size = (0.065 - 0.02 * t) * W;
+          // Draw crates already neatly stacked on the truck bed (back-to-front order)
+          if (placedCratesOnTruck.length > 0) {
+            const sorted = [...placedCratesOnTruck].sort((a, b) => a.order - b.order);
+            sorted.forEach((pc) => {
+              if (pc.settle < 1) pc.settle = Math.min(1, pc.settle + dt * 4.5);
+              const bounce = Math.sin(pc.settle * Math.PI) * 5;
+              const size = 0.068 * W;
+              ctx.save();
+              ctx.translate(pc.x * W, pc.y * H - bounce);
+              drawCrateSprite(0, 0, size);
+              ctx.restore();
+            });
+          }
 
-            ctx.save();
-            ctx.globalAlpha = t > 0.9 ? Math.max(0, 1 - (t - 0.9) * 5) : 1;
-            ctx.translate(x, y);
-            ctx.fillStyle = '#c88d55';
-            ctx.strokeStyle = '#5c3a1b';
-            ctx.lineWidth = 2.5;
-            ctx.fillRect(-size / 2, -size / 2, size, size * 0.8);
-            ctx.strokeRect(-size / 2, -size / 2, size, size * 0.8);
-            ctx.fillStyle = '#fffbeb';
-            ctx.font = `700 ${Math.round(size * 0.22)}px "Be Vietnam Pro", sans-serif`;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('✓', 0, -size * 0.08);
-            ctx.restore();
-          });
-          if (!activeAny) flyingCrates = [];
-        }
+          if (flyingCrates.length > 0) {
+            let activeAny = false;
+            flyingCrates.forEach((fc) => {
+              if (fc.landed) return;
+              fc.progress += dt * 1.25;
+              if (fc.progress < 1) activeAny = true;
+              if (fc.progress < 0) {
+                activeAny = true;
+                return;
+              }
+              if (fc.progress >= 1) {
+                fc.landed = true;
+                placedCratesOnTruck.push({ order: fc.order, x: fc.endX, y: fc.endY, settle: 0 });
+                const previewItem = document.getElementById('r4-ready-crate-' + fc.order);
+                if (previewItem) previewItem.classList.add('is-loaded');
+                playTone(580 + fc.order * 70, 0.1, 'triangle', 0.09, 0);
+                return;
+              }
+              const t = fc.progress;
+              const ease = 1 - Math.pow(1 - t, 3);
+              const x = (fc.startX + (fc.endX - fc.startX) * ease) * W;
+              const arc = Math.sin(t * Math.PI) * 0.16 * H;
+              const y = (fc.startY + (fc.endY - fc.startY) * ease) * H - arc;
+              const size = (0.078 - 0.010 * t) * W;
 
-        if (exhaustPuffs.length > 0) {
-          exhaustPuffs = exhaustPuffs.filter((p) => {
-            if (p.delay > 0) {
-              p.delay -= dt;
-              return true;
+              ctx.save();
+              ctx.translate(x, y);
+              ctx.rotate(Math.sin(t * Math.PI) * 0.08);
+              drawCrateSprite(0, 0, size);
+              ctx.restore();
+            });
+            if (!activeAny) {
+              flyingCrates = [];
+              if (onCratesLoadedCallback) {
+                const cb = onCratesLoadedCallback;
+                onCratesLoadedCallback = null;
+                cb();
+              }
             }
-            p.x += p.vx * dt;
-            p.y += p.vy * dt;
-            p.r += 16 * dt;
-            p.alpha -= 0.75 * dt;
-            if (p.alpha <= 0) return false;
-            ctx.save();
-            ctx.globalAlpha = p.alpha;
-            ctx.fillStyle = '#e2e8f0';
-            ctx.beginPath();
-            ctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-            return true;
-          });
+          }
+
+          if (exhaustPuffs.length > 0) {
+            exhaustPuffs = exhaustPuffs.filter((p) => {
+              if (p.delay > 0) {
+                p.delay -= dt;
+                return true;
+              }
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.r += 16 * dt;
+              p.alpha -= 0.75 * dt;
+              if (p.alpha <= 0) return false;
+              ctx.save();
+              ctx.globalAlpha = p.alpha;
+              ctx.fillStyle = '#e2e8f0';
+              ctx.beginPath();
+              ctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+              return true;
+            });
+          }
         }
 
-        requestAnimationFrame(animateFX);
+        r4RafId = requestAnimationFrame(animateFX);
       }
 
       // --- UI Helpers ---
@@ -7611,7 +8162,7 @@
             </div>
             <div class="action-row">
               <div class="inline-feedback" id="r4-t1Feedback"></div>
-              <button class="primary-btn" id="r4-btnCheckCrate">${isLastCrate ? 'HOÀN TẤT &amp; ĐẨY HÀNG LÊN XE 🚚' : 'KIỂM TRA THÙNG ' + c.id + ' ➜'}</button>
+              <button class="primary-btn" id="r4-btnCheckCrate">KIỂM TRA THÙNG ${c.id} ➜</button>
             </div>
           </div>
         `;
@@ -7633,6 +8184,60 @@
           });
         }
         document.getElementById('r4-btnCheckCrate').addEventListener('click', handleCheckCrate);
+      }
+
+      function renderTask1ReadyToLoad() {
+        boardArea.innerHTML = `
+          <div class="mission-card">
+            <div class="mission-header">
+              <span class="mission-title">📋 Nhiệm vụ 1: Sẵn sàng lên xe</span>
+              <span class="mission-pill">4 / 4 thùng đạt chuẩn</span>
+            </div>
+            <div class="r4-ready-msg">
+              Tất cả 4 thùng hàng đã được kiểm tra và sửa nhãn đạt chuẩn! Hãy đưa thùng hàng lên xe tải nhé!
+            </div>
+            <div class="r4-crates-showcase">
+              ${TASK1_CRATES.map((c, idx) => `
+                <div class="r4-crate-preview-item" id="r4-ready-crate-${idx}">
+                  <div class="r4-crate-img-wrap">
+                    <img class="r4-crate-img" src="${CRATE_IMG_URL}" alt="Thùng hàng ${c.id}" />
+                  </div>
+                  <span class="r4-crate-tag">Thùng ${c.id} ✓</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="r4-load-action">
+              <div class="inline-feedback" id="r4-loadFeedback"></div>
+              <button class="primary-btn r4-load-btn" id="r4-btnLoadToTruck">🚚 ĐƯA HÀNG LÊN XE</button>
+            </div>
+          </div>
+        `;
+
+        setPyBubble('Tất cả 4 thùng đã sẵn sàng! Nhấn "Đưa hàng lên xe" nhé!', 'success');
+        const btnLoad = document.getElementById('r4-btnLoadToTruck');
+        btnLoad.addEventListener('click', () => {
+          if (isAnimating) return;
+          isAnimating = true;
+          btnLoad.disabled = true;
+          const fb = document.getElementById('r4-loadFeedback');
+          fb.textContent = 'Đang chuyển 4 thùng hàng lên xe và xếp ngay ngắn...';
+          fb.className = 'inline-feedback ok';
+          setPyBubble('Đang xếp gọn 4 thùng hàng lên xe tải...', 'success');
+          playSuccess();
+
+          triggerPushCratesToTruck(() => {
+            try {
+              confetti({ particleCount: 55, spread: 65, origin: { x: 0.72, y: 0.60 } });
+            } catch (e) {}
+            fb.textContent = 'Đã xếp 4 thùng hàng ngay ngắn lên xe! Chuẩn bị Nhiệm vụ 2...';
+            setPyBubble('Xếp hàng ngay ngắn xong! Sang Nhiệm vụ 2 thôi nào!', 'success');
+            setTimeout(() => {
+              isAnimating = false;
+              task2StepIdx = 0;
+              renderTask2();
+            }, 900);
+          });
+        });
       }
 
       function handleCheckCrate() {
@@ -7694,20 +8299,13 @@
         } else {
           doneTasks = 1;
           updateHUD();
-          fb.textContent = 'Đang đẩy 4 thùng hàng lên xe tải... (+10⭐)';
+          fb.textContent = `Thùng ${c.id} đạt chuẩn! (+10⭐)`;
           fb.className = 'inline-feedback ok';
-          setPyBubble('Đẩy hàng lên xe xong! Chuẩn bị sang Nhiệm vụ 2!', 'success');
-          triggerPushCratesToTruck();
-
-          try {
-            confetti({ particleCount: 55, spread: 65, origin: { x: 0.72, y: 0.62 } });
-          } catch (e) {}
-
+          setPyBubble('Xuất sắc! Tất cả 4 thùng hàng đã được kiểm tra!', 'success');
           setTimeout(() => {
             isAnimating = false;
-            task2StepIdx = 0;
-            renderTask2();
-          }, 1600);
+            renderTask1ReadyToLoad();
+          }, 700);
         }
       }
 
@@ -7845,7 +8443,9 @@
         doneTasks = 0;
         isAnimating = false;
         flyingCrates = [];
+        placedCratesOnTruck = [];
         exhaustPuffs = [];
+        onCratesLoadedCallback = null;
         try { localStorage.removeItem('ntdlx_v4_score'); } catch (e) {}
         winModal.classList.remove('open');
         exitModal.classList.remove('open');
@@ -7884,90 +8484,6 @@
         winModal.classList.remove('open');
         exitModal.classList.add('open');
       });
-
-      let r4AnimActive = false;
-      let r4RafId = null;
-      animateFX = function(now) {
-        if (!r4AnimActive) {
-          r4RafId = null;
-          return;
-        }
-        const dt = Math.min(0.05, (now - lastT) / 1000);
-        lastT = now;
-
-        const baseW = 1280;
-        const baseH = 720;
-        const rect = stage.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const displayScale = rect.width > 0 ? rect.width / baseW : 1;
-        const pixelScale = dpr * displayScale;
-        const backingW = Math.max(1, Math.round(baseW * pixelScale));
-        const backingH = Math.max(1, Math.round(baseH * pixelScale));
-        if (rect.width > 0 && rect.height > 0) {
-          if (fxCanvas.width !== backingW || fxCanvas.height !== backingH) {
-            fxCanvas.width = backingW;
-            fxCanvas.height = backingH;
-          }
-          ctx.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
-          const W = baseW;
-          const H = baseH;
-          ctx.clearRect(0, 0, W, H);
-
-          if (flyingCrates.length > 0) {
-            let activeAny = false;
-            flyingCrates.forEach((fc) => {
-              fc.progress += dt * 1.15;
-              if (fc.progress < 1.15) activeAny = true;
-              if (fc.progress < 0 || fc.progress > 1.15) return;
-              const t = Math.min(1, fc.progress);
-              const ease = 1 - Math.pow(1 - t, 3);
-              const x = (fc.startX + (fc.endX - fc.startX) * ease) * W;
-              const arc = Math.sin(t * Math.PI) * 0.14 * H;
-              const y = (fc.startY + (fc.endY - fc.startY) * ease) * H - arc;
-              const size = (0.065 - 0.02 * t) * W;
-
-              ctx.save();
-              ctx.globalAlpha = t > 0.9 ? Math.max(0, 1 - (t - 0.9) * 5) : 1;
-              ctx.translate(x, y);
-              ctx.fillStyle = '#c88d55';
-              ctx.strokeStyle = '#5c3a1b';
-              ctx.lineWidth = 2.5;
-              ctx.fillRect(-size / 2, -size / 2, size, size * 0.8);
-              ctx.strokeRect(-size / 2, -size / 2, size, size * 0.8);
-              ctx.fillStyle = '#fffbeb';
-              ctx.font = `700 ${Math.round(size * 0.22)}px "Be Vietnam Pro", sans-serif`;
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'middle';
-              ctx.fillText('✓', 0, -size * 0.08);
-              ctx.restore();
-            });
-            if (!activeAny) flyingCrates = [];
-          }
-
-          if (exhaustPuffs.length > 0) {
-            exhaustPuffs = exhaustPuffs.filter((p) => {
-              if (p.delay > 0) {
-                p.delay -= dt;
-                return true;
-              }
-              p.x += p.vx * dt;
-              p.y += p.vy * dt;
-              p.r += 16 * dt;
-              p.alpha -= 0.75 * dt;
-              if (p.alpha <= 0) return false;
-              ctx.save();
-              ctx.globalAlpha = p.alpha;
-              ctx.fillStyle = '#e2e8f0';
-              ctx.beginPath();
-              ctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.restore();
-              return true;
-            });
-          }
-        }
-        r4RafId = requestAnimationFrame(animateFX);
-      };
 
       window.onRound4Enter = () => {
         if (!r4AnimActive) {
@@ -8786,6 +9302,21 @@
           }
         }
 
+        const screenJourneyEl = document.getElementById('screen-journey');
+        const journeyStageEl = screenJourneyEl ? screenJourneyEl.querySelector('.journey-stage') : null;
+        const journeyLayerEl = document.getElementById('journey-scale-layer');
+
+        if (screenJourneyEl && !screenJourneyEl.classList.contains('hidden') && journeyStageEl && journeyLayerEl) {
+          const journeyAspect = 2730 / 1536;
+          const availW = Math.max(240, screenJourneyEl.clientWidth || vpW);
+          const availH = Math.max(150, Math.min(screenJourneyEl.clientHeight || vpH, vpH));
+          const stageW = Math.min(availW, availH * journeyAspect);
+          const stageH = stageW / journeyAspect;
+          journeyStageEl.style.width = `${stageW}px`;
+          journeyStageEl.style.height = `${stageH}px`;
+          journeyLayerEl.style.transform = `scale(${stageW / 1365})`;
+        }
+
         const screenGameEl = document.getElementById('screen-game');
         const roundStageEl = document.getElementById('round-stage');
         const chromeWrapEl = document.getElementById('game-chrome-wrap');
@@ -8854,7 +9385,7 @@
 
       if (typeof ResizeObserver === 'function') {
         const ro = new ResizeObserver(scheduleUpdate);
-        ['screen-login', 'screen-game', 'round-stage', 'game-chrome-scale-layer'].forEach((id) => {
+        ['screen-login', 'screen-journey', 'screen-game', 'round-stage', 'game-chrome-scale-layer'].forEach((id) => {
           const el = document.getElementById(id);
           if (el) ro.observe(el);
         });
