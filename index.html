@@ -561,6 +561,19 @@
       box-shadow: 0 0 8px 6px rgba(154, 192, 91, 0.94);
     }
 
+    .journey-py-mask {
+      position: absolute;
+      left: 9.05%;
+      top: 81.8%;
+      width: 5.95%;
+      height: 6.2%;
+      border-radius: 16px;
+      pointer-events: none;
+      z-index: 6;
+      background: linear-gradient(175deg, #a7c858 0%, #9dc256 52%, #94bd55 100%);
+      box-shadow: 0 0 6px 4px rgba(157, 194, 86, 0.92);
+    }
+
     /* Màn hình trung gian: Hành trình 4 vòng chơi */
     .journey-start-btn {
       left: 38.0%;
@@ -742,22 +755,7 @@
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
     }
 
-    /* Py name badge & speech bubble */
-    .r1-py-tag {
-      position: absolute;
-      left: 69%;
-      bottom: 4%;
-      transform: translateX(-50%);
-      background: #2f6b2f;
-      color: #fff;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 3px 14px;
-      border-radius: 10px;
-      border: 2px solid #a7f3d0;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-      z-index: 25;
-    }
+    /* Py speech bubble */
 
     .r1-py-speech {
       position: absolute;
@@ -1284,7 +1282,7 @@
       background: #fffdf5;
       border: 4px solid #598938;
       border-radius: 24px;
-      max-width: 460px;
+      max-width: 560px;
       width: 100%;
       max-height: 92dvh;
       overflow-y: auto;
@@ -2090,29 +2088,61 @@
     /* Robot Py Speech Bubble */
     #round-3-view .py-bubble {
       position: absolute;
-      left: 71.2%;
-      top: 20.8%;
-      width: 19.0%;
-      height: 15.2%;
+      left: 70.9%;
+      top: 20.4%;
+      width: 19.6%;
+      height: 13.8%;
       z-index: 6;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0.6% 1.0%;
+      padding: 6px 12px;
       text-align: center;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      line-height: 1.35;
+      line-height: 1.34;
       color: #1e293b;
+      overflow: hidden;
       transition: color 0.2s ease;
+    }
+
+    #round-3-view .py-bubble-text {
+      width: 100%;
+      max-height: 100%;
+      text-align: center;
+      overflow-wrap: break-word;
+      word-break: normal;
+      text-wrap: balance;
+    }
+
+    #round-3-view .py-bubble code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92em;
+      font-weight: 700;
+      background: #eef6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 5px;
+      padding: 0 4px;
+      color: inherit;
+      white-space: nowrap;
     }
 
     #round-3-view .py-bubble.is-error {
       color: #b91c1c;
     }
 
+    #round-3-view .py-bubble.is-error code {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
     #round-3-view .py-bubble.is-success {
       color: #15803d;
+    }
+
+    #round-3-view .py-bubble.is-success code {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
     }
 
     /* Target Label Bubble above Active Crate */
@@ -2397,7 +2427,7 @@
     }
 
     #round-3-view .modal-card {
-      width: min(94vw, 540px);
+      width: min(94vw, 560px);
       max-height: 92dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
@@ -3603,13 +3633,14 @@
 
     .round-badge-progress-box {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px 12px;
       background: linear-gradient(90deg, #fef9c3 0%, #fde68a 100%);
       border: 2px solid #f59e0b;
       border-radius: 14px;
-      padding: 9px 13px;
+      padding: 10px 14px;
       margin: 0 0 12px;
       text-align: left;
       box-shadow: 0 3px 10px rgba(217, 119, 6, 0.12);
@@ -3618,6 +3649,11 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+    .round-badge-progress-left > div {
+      flex: 1;
       min-width: 0;
     }
     .round-badge-progress-icon {
@@ -3631,9 +3667,10 @@
       color: #92400e;
       text-transform: uppercase;
       letter-spacing: 0.03em;
+      line-height: 1.3;
     }
     .round-badge-progress-title {
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 900;
       color: #78350f;
       line-height: 1.25;
@@ -3642,21 +3679,47 @@
       font-size: 12px;
       font-weight: 700;
       color: #166534;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1.5px solid #86efac;
-      border-radius: 999px;
-      padding: 4px 10px;
+      border-radius: 10px;
+      padding: 5px 10px;
+      line-height: 1.35;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    @media (max-width: 560px) {
+    .r1-summary-card .round-badge-progress-box,
+    #round-3-view .round-badge-progress-box {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .r1-summary-card .round-badge-progress-left,
+    #round-3-view .round-badge-progress-left {
+      flex: none;
+      width: 100%;
+    }
+    .r1-summary-card .round-badge-progress-meta,
+    #round-3-view .round-badge-progress-meta {
+      width: 100%;
+      text-align: center;
+      white-space: normal;
+      padding: 5px 12px;
+    }
+    @media (max-width: 720px) {
       .round-badge-progress-box {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .round-badge-progress-left {
+        flex: none;
+        width: 100%;
       }
       .round-badge-progress-meta {
+        width: 100%;
+        text-align: center;
         white-space: normal;
+        padding: 5px 10px;
       }
     }
 
@@ -3957,6 +4020,7 @@
           aria-label="Bắt đầu vòng 1"
           title="Bắt đầu vòng 1"
         ></button>
+        <div class="journey-py-mask" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -4186,7 +4250,6 @@
               <div id="r1-py-speech" class="r1-py-speech">
                 Chào bạn! Trả lời đúng 5 câu để giúp cây lớn nhé!
               </div>
-              <div class="r1-py-tag">Py</div>
 
 
               <!-- Biến Python trực quan trên chậu gỗ -->
@@ -4452,7 +4515,7 @@
 
     <!-- Robot Py Speech Bubble -->
     <div class="py-bubble" id="pyBubble">
-      Phép nhân xâu <code>*</code> lặp lại chuỗi, phép cộng <code>+</code> nối chuỗi nhé!
+      <div class="py-bubble-text">Phép nhân xâu <code>*</code> lặp lại chuỗi, phép cộng <code>+</code> nối chuỗi nhé!</div>
     </div>
 
     <!-- Target Label Bubble -->
@@ -7272,7 +7335,7 @@
       }
 
       function setPyMessage(html, state = 'normal') {
-        pyBubble.innerHTML = html;
+        pyBubble.innerHTML = `<div class="py-bubble-text">${html}</div>`;
         pyBubble.classList.remove('is-error', 'is-success');
         if (state === 'error') pyBubble.classList.add('is-error');
         if (state === 'success') pyBubble.classList.add('is-success');
@@ -7551,7 +7614,8 @@
           isValid: false,
           expectedNum: 30,
           forbidSpace: true,
-          errReason: 'Tên biến không được chứa dấu cách! Hãy nối bằng dấu _ (vd: Pear_box).'
+          allowedVars: ['Pearbox', 'Pear', 'Pear_box'],
+          errReason: 'Tên biến không được chứa dấu cách! Hãy sửa thành Pear_box = 30, Pearbox = 30 hoặc Pear = 30.'
         },
         {
           id: 4,
@@ -7870,6 +7934,9 @@
         }
         if (crate.mustVar && lhs !== crate.mustVar) {
           return { ok: false, msg: `Giữ tên biến '${crate.mustVar}' ở vế trái!` };
+        }
+        if (Array.isArray(crate.allowedVars) && !crate.allowedVars.includes(lhs)) {
+          return { ok: false, msg: `Hãy sửa tên biến thành ${crate.allowedVars.join(', ')} nhé!` };
         }
         const r = evalArithExpr(rhs, {});
         if (!r.ok || r.value !== crate.expectedNum) {
