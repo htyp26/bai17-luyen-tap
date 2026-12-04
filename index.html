@@ -561,29 +561,6 @@
       box-shadow: 0 0 8px 6px rgba(154, 192, 91, 0.94);
     }
 
-    .login-py-pocket-badge {
-      position: absolute;
-      left: 13.55%;
-      top: 69.0%;
-      transform: translate(-50%, -50%);
-      width: 34px;
-      height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(180deg, #3c7b34 0%, #2b5d24 100%);
-      color: #ffffff;
-      border: 1.5px solid #1e4219;
-      border-radius: 6px;
-      font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-      pointer-events: none;
-      z-index: 7;
-    }
-
     /* Màn hình trung gian: Hành trình 4 vòng chơi */
     .journey-start-btn {
       left: 38.0%;
@@ -3601,83 +3578,112 @@
       gap: 3px;
     }
 
-    /* ===== OFFICIAL GOOGLE SIGN-IN BUTTON ===== */
-    .gsi-material-button {
-      -moz-user-select: none;
-      -webkit-user-select: none;
-      -ms-user-select: none;
-      -webkit-appearance: none;
-      background-color: #ffffff;
-      background-image: none;
-      border: 1px solid #747775;
-      border-radius: 20px;
-      box-sizing: border-box;
-      color: #1f1f1f;
-      cursor: pointer;
-      font-family: 'Inter', 'Roboto', arial, sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      height: 40px;
-      letter-spacing: 0.25px;
-      outline: none;
-      overflow: hidden;
-      padding: 0 14px;
-      position: relative;
-      text-align: center;
-      transition: background-color .218s, border-color .218s, box-shadow .218s;
-      vertical-align: middle;
-      white-space: nowrap;
-      width: auto;
-      max-width: 100%;
+    /* ===== HUY HIỆU TÍCH LŨY & TẢI ẢNH KẾT QUẢ HỌC SINH ===== */
+    .global-badge-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%);
+      color: #854d0e;
+      border: 1.5px solid #eab308;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(161, 98, 7, 0.14);
     }
-    .gsi-material-button .gsi-material-button-icon {
-      height: 20px;
-      margin-right: 10px;
-      min-width: 20px;
-      width: 20px;
-    }
-    .gsi-material-button .gsi-material-button-content-wrapper {
-      display: flex;
-      align-items: center;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      height: 100%;
-      justify-content: center;
-      position: relative;
-      width: 100%;
-    }
-    .gsi-material-button .gsi-material-button-contents {
-      flex-grow: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .gsi-material-button .gsi-material-button-state {
-      transition: opacity .218s;
-      bottom: 0;
-      left: 0;
-      opacity: 0;
-      position: absolute;
-      right: 0;
-      top: 0;
-    }
-    .gsi-material-button:disabled {
-      cursor: default;
-      background-color: #ffffff61;
-      border-color: #1f1f1f1f;
-    }
-    .gsi-material-button:not(:disabled):hover {
-      box-shadow: 0 1px 2px 0 rgba(60, 64, 67, .30), 0 1px 3px 1px rgba(60, 64, 67, .15);
-    }
-    .gsi-material-button:not(:disabled):hover .gsi-material-button-state {
-      background-color: #303030;
-      opacity: 0.08;
+    @media (max-width: 760px) {
+      .global-badge-pill {
+        font-size: 11px !important;
+        padding: 4px 8px !important;
+        border-radius: 10px !important;
+      }
     }
 
-    /* ===== GOOGLE SHEETS & VINH DANH TOP 3 ===== */
-    .r4-sheets-panel {
+    .round-badge-progress-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #fef9c3 0%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 9px 13px;
+      margin: 0 0 12px;
+      text-align: left;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.12);
+    }
+    .round-badge-progress-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .round-badge-progress-icon {
+      font-size: 28px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .round-badge-progress-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .round-badge-progress-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #78350f;
+      line-height: 1.25;
+    }
+    .round-badge-progress-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: #166534;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #86efac;
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 560px) {
+      .round-badge-progress-box {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .round-badge-progress-meta {
+        white-space: normal;
+      }
+    }
+
+    .r4-win-player-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 2px solid #22c55e;
+      color: #14532d;
+      border-radius: 999px;
+      padding: 5px 15px;
+      margin: 6px auto 4px;
+      font-size: clamp(12.5px, 1.8vw, 14.5px);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(22, 101, 52, 0.1);
+    }
+    .r4-win-badge-owner {
+      font-size: clamp(12px, 1.6vw, 13.5px);
+      font-weight: 700;
+      color: #92400e;
+      margin-top: 2px;
+    }
+
+    .r4-result-panel {
       background: #ffffff;
       border: 2px solid #86efac;
       border-radius: 14px;
@@ -3686,7 +3692,7 @@
       text-align: left;
       box-shadow: 0 3px 10px rgba(22, 101, 52, 0.08);
     }
-    .r4-sheets-panel-head {
+    .r4-result-panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -3694,7 +3700,7 @@
       gap: 8px;
       margin-bottom: 6px;
     }
-    .r4-sheets-title {
+    .r4-result-title {
       font-size: clamp(12px, 1.8vw, 14px);
       font-weight: 800;
       color: #166534;
@@ -3712,20 +3718,20 @@
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
-    .r4-sheets-status {
+    .r4-result-status {
       font-size: clamp(11.5px, 1.6vw, 13px);
       color: #475569;
       font-weight: 600;
       margin-bottom: 8px;
       line-height: 1.4;
     }
-    .r4-sheets-actions {
+    .r4-result-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
-    .r4-sheets-btn {
+    .r4-result-btn {
       border: none;
       border-radius: 10px;
       padding: 8px 14px;
@@ -3737,167 +3743,26 @@
       transition: transform 0.12s ease, filter 0.15s ease;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
-    .r4-sheets-btn:hover:not(:disabled) {
+    .r4-result-btn:hover:not(:disabled) {
       transform: translateY(-1px);
       filter: brightness(1.05);
     }
-    .r4-sheets-btn:disabled {
-      opacity: 0.58;
-      cursor: not-allowed;
-    }
-    .r4-sheets-btn.save {
+    .r4-result-btn.download {
       background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
       color: #ffffff;
       box-shadow: 0 3px 0 #14532d;
     }
-    .r4-sheets-btn.podium {
-      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
-      color: #ffffff;
-      box-shadow: 0 3px 0 #92400e;
+    .r4-result-btn.music {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
     }
-    .r4-sheets-btn.config {
+    .r4-result-btn.music.is-muted {
       background: #f1f5f9;
-      color: #334155;
+      color: #475569;
       border: 1.5px solid #cbd5e1;
-    }
-
-    /* Podium Olympic Stage */
-    .podium-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr 1fr;
-      align-items: end;
-      gap: 14px;
-      margin: 18px 0 14px;
-    }
-    @media (max-width: 680px) {
-      .podium-grid {
-        grid-template-columns: 1fr;
-        align-items: stretch;
-      }
-      .podium-col-1 { order: 1; }
-      .podium-col-2 { order: 2; }
-      .podium-col-3 { order: 3; }
-    }
-    .podium-slot {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-    .podium-card {
-      width: 100%;
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 14px 12px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
-      border: 3px solid #e2e8f0;
-      margin-bottom: 8px;
-      position: relative;
-    }
-    .podium-slot.rank-1 .podium-card {
-      border-color: #f59e0b;
-      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
-      box-shadow: 0 14px 32px rgba(245, 158, 11, 0.28);
-    }
-    .podium-slot.rank-2 .podium-card {
-      border-color: #94a3b8;
-      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-    }
-    .podium-slot.rank-3 .podium-card {
-      border-color: #d97706;
-      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
-    }
-    .podium-medal {
-      font-size: 32px;
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-    .podium-slot.rank-1 .podium-medal {
-      font-size: 40px;
-    }
-    .podium-name {
-      font-weight: 800;
-      font-size: 15px;
-      color: #0f172a;
-      word-break: break-word;
-    }
-    .podium-class {
-      font-size: 12px;
-      font-weight: 700;
-      color: #64748b;
-      margin-top: 2px;
-    }
-    .podium-metrics {
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      align-items: center;
-    }
-    .podium-score-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 13.5px;
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
-    }
-    .podium-time-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 12px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      font-variant-numeric: tabular-nums;
-    }
-    .podium-tie-badge {
-      margin-top: 5px;
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      color: #9a3412;
-      background: #ffedd5;
-      border: 1px solid #fdba74;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .podium-pedestal {
-      width: 100%;
-      border-radius: 14px 14px 8px 8px;
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      letter-spacing: 0.5px;
-      box-shadow: inset 0 2px 0 rgba(255,255,255,0.45);
-    }
-    .podium-slot.rank-1 .podium-pedestal {
-      height: 76px;
-      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
-      border: 2px solid #b45309;
-    }
-    .podium-slot.rank-2 .podium-pedestal {
-      height: 54px;
-      background: linear-gradient(180deg, #cbd5e1 0%, #64748b 100%);
-      border: 2px solid #475569;
-    }
-    .podium-slot.rank-3 .podium-pedestal {
-      height: 40px;
-      background: linear-gradient(180deg, #fdba74 0%, #c2410c 100%);
-      border: 2px solid #9a3412;
     }
   </style>
 </head>
@@ -4071,7 +3936,6 @@
 
       <div class="login-guide-mask" aria-hidden="true"></div>
       <div class="login-py-mask" aria-hidden="true"></div>
-      <div class="login-py-pocket-badge" aria-hidden="true">Py</div>
       </div>
     </div>
   </section>
@@ -4120,25 +3984,13 @@
               <span id="global-timer-pill" class="global-timer-pill" title="Thời gian còn lại của vòng hiện tại">
                 ⏱️ <span id="global-timer-label">Vòng 1:</span> <span id="global-timer-value">02:00</span>
               </span>
+              <span id="global-badge-pill" class="global-badge-pill" title="Huy hiệu tích lũy hiện tại">
+                <span id="display-badge-icon">🌾</span>
+                <span id="display-badge-title">Tập Sự Nông Trại</span>
+              </span>
               <span class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 font-bold text-sm border border-amber-300 whitespace-nowrap">
                 Điểm: <span id="display-score">0</span>
               </span>
-              <button
-                id="btn-open-sheets-setup"
-                type="button"
-                class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-sm transition cursor-pointer whitespace-nowrap"
-                title="Kết nối Google Sheets để lưu kết quả học sinh"
-              >
-                📊 Google Sheets
-              </button>
-              <button
-                id="btn-open-podium"
-                type="button"
-                class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-sm transition cursor-pointer whitespace-nowrap"
-                title="Xem màn hình vinh danh Top 3"
-              >
-                🏆 Vinh danh Top 3
-              </button>
               <button
                 id="btn-back-login"
                 type="button"
@@ -4396,6 +4248,16 @@
                   <div id="r1-sum-stars" class="text-xl font-black text-amber-500">★★★</div>
                 </div>
               </div>
+              <div class="round-badge-progress-box" id="r1-badge-progress">
+                <div class="round-badge-progress-left">
+                  <span class="round-badge-progress-icon" id="r1-badge-icon">🌾</span>
+                  <div>
+                    <div class="round-badge-progress-kicker">Huy hiệu tích lũy hiện tại</div>
+                    <div class="round-badge-progress-title" id="r1-badge-title">Tập Sự Nông Trại</div>
+                  </div>
+                </div>
+                <div class="round-badge-progress-meta" id="r1-badge-meta">Tổng: 0 / 340 ⭐</div>
+              </div>
               <div class="flex flex-wrap justify-center gap-3">
                 <button id="r1-btn-replay" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer shadow">
                   🔄 Chơi lại Vòng 1
@@ -4516,6 +4378,17 @@
                   <div id="r2-sum-accuracy" class="r2-stat-val">0%</div>
                   <div class="r2-stat-lbl">Đúng ngay lần đầu</div>
                 </div>
+              </div>
+
+              <div class="round-badge-progress-box" id="r2-badge-progress">
+                <div class="round-badge-progress-left">
+                  <span class="round-badge-progress-icon" id="r2-badge-icon">🌾</span>
+                  <div>
+                    <div class="round-badge-progress-kicker">Huy hiệu tích lũy hiện tại</div>
+                    <div class="round-badge-progress-title" id="r2-badge-title">Tập Sự Nông Trại</div>
+                  </div>
+                </div>
+                <div class="round-badge-progress-meta" id="r2-badge-meta">Tổng: 0 / 340 ⭐</div>
               </div>
 
               <div class="r2-summary-actions">
@@ -4645,6 +4518,16 @@
             <div class="stat-lbl">Thời gian</div>
           </div>
         </div>
+        <div class="round-badge-progress-box" id="r3-badge-progress">
+          <div class="round-badge-progress-left">
+            <span class="round-badge-progress-icon" id="r3-badge-icon">🌾</span>
+            <div>
+              <div class="round-badge-progress-kicker">Huy hiệu tích lũy hiện tại</div>
+              <div class="round-badge-progress-title" id="r3-badge-title">Tập Sự Nông Trại</div>
+            </div>
+          </div>
+          <div class="round-badge-progress-meta" id="r3-badge-meta">Tổng: 0 / 340 ⭐</div>
+        </div>
         <div class="recap-box">
           <strong>Ghi nhớ kiến thức Bài 17:</strong><br />
           • Phép <code>+</code> nối hai xâu: <code>'Cam' + '10'</code> → <code>'Cam10'</code><br />
@@ -4685,7 +4568,7 @@
           </div>
           <span class="stage-hud-sep">|</span>
           <div class="stage-hud-item">
-            <span>🏅 Huy hiệu: <strong id="r4-hudBadge">Người Gieo Mầm</strong></span>
+            <span>🏅 Huy hiệu: <strong id="r4-hudBadge">Tập Sự Nông Trại</strong></span>
           </div>
           <span class="stage-hud-sep">|</span>
           <div class="stage-hud-score">
@@ -4730,6 +4613,11 @@
       <div class="modal-card">
         <h2>🏆 Tổng Kết Hành Trình Nông Trại Dữ Liệu Xanh</h2>
         <p>Xe hàng đã xuất bến! Dưới đây là kết quả các vòng và huy hiệu bạn đạt được:</p>
+        <div class="r4-win-player-pill">
+          <span>🎓 Học sinh: <strong id="r4-winPlayerName">Học sinh</strong></span>
+          <span>•</span>
+          <span>Lớp: <strong id="r4-winPlayerClass">---</strong></span>
+        </div>
 
         <div class="rounds-grid" id="r4-roundsGrid">
           <div class="round-summary-item">
@@ -4764,42 +4652,27 @@
 
         <div class="badge-banner">
           <div class="badge-left">
-            <span id="r4-winBadgeIcon" style="font-size: clamp(20px, 2.4vw, 34px);">🏅</span>
+            <span id="r4-winBadgeIcon" style="font-size: clamp(22px, 2.6vw, 36px);">🏅</span>
             <div>
               <div class="round-sub" id="r4-winBadgeSub">Huy hiệu đạt được</div>
               <div class="badge-title" id="r4-winBadge">Bậc Thầy Dữ Liệu Xanh</div>
+              <div class="r4-win-badge-owner">Chứng nhận dành cho học sinh: <strong id="r4-winBadgeStudent">Học sinh</strong></div>
             </div>
           </div>
-          <div class="total-score-pill" id="r4-winTotalScore">Vòng 4: 100 ⭐</div>
+          <div class="total-score-pill" id="r4-winTotalScore">Tổng: 0 / 340 ⭐</div>
         </div>
 
-        <div class="r4-sheets-panel" id="r4-sheets-panel">
-          <div class="r4-sheets-panel-head">
-            <span class="r4-sheets-title">📊 Lưu kết quả về Google Sheets &amp; Vinh danh</span>
+        <div class="r4-result-panel" id="r4-result-panel">
+          <div class="r4-result-panel-head">
+            <span class="r4-result-title">📸 Lưu ảnh kết quả học sinh</span>
             <span class="r4-time-badge" id="r4-winTotalTime">⏱️ Thời gian: 00:00</span>
           </div>
-          <div class="r4-sheets-status" id="r4-sheets-status">
-            Kết nối Google Sheets để lưu điểm, thời gian và xếp hạng Top 3 học sinh xuất sắc nhất.
+          <div class="r4-result-status" id="r4-download-status">
+            Tải về ảnh PNG chứng nhận ghi đầy đủ họ tên, lớp, điểm 4 vòng và huy hiệu của bạn.
           </div>
-          <div class="r4-sheets-actions">
-            <button type="button" class="gsi-material-button" id="r4-btnGoogleSignIn">
-              <div class="gsi-material-button-state"></div>
-              <div class="gsi-material-button-content-wrapper">
-                <div class="gsi-material-button-icon">
-                  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display: block;">
-                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
-                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
-                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
-                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
-                    <path fill="none" d="M0 0h48v48H0z"></path>
-                  </svg>
-                </div>
-                <span class="gsi-material-button-contents">Sign in with Google</span>
-              </div>
-            </button>
-            <button type="button" class="r4-sheets-btn save hidden" id="r4-btnSaveToSheet">💾 LƯU KẾT QUẢ VÀO GOOGLE SHEET</button>
-            <button type="button" class="r4-sheets-btn config" id="r4-btnConfigSheet">⚙️ Chọn / Tạo Sheet</button>
-            <button type="button" class="r4-sheets-btn podium" id="r4-btnOpenPodium">🏆 BẢNG VINH DANH TOP 3</button>
+          <div class="r4-result-actions">
+            <button type="button" class="r4-result-btn download" id="r4-btnDownloadResult">📸 TẢI ẢNH KẾT QUẢ HỌC SINH</button>
+            <button type="button" class="r4-result-btn music" id="r4-btnSummaryMusic">🔊 Nhạc tổng kết: Đang phát</button>
           </div>
         </div>
 
@@ -4859,200 +4732,6 @@
           class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition cursor-pointer shadow-sm"
         >
           Đã hiểu
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL CÀI ĐẶT GOOGLE SHEETS -->
-  <div id="sheets-setup-modal" class="hidden fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="sheets-setup-title">
-    <div class="bg-[#fdfaf0] border-4 border-[#598938] rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl text-slate-800 max-h-[92dvh] overflow-y-auto">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <h2 id="sheets-setup-title" class="text-xl font-extrabold text-[#166534] flex items-center gap-2">
-          <span>📊</span> Kết nối Google Sheets
-        </h2>
-        <button type="button" id="btn-close-sheets-setup" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold cursor-pointer">✕</button>
-      </div>
-
-      <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-        Kết nối tài khoản Google để lưu điểm số, thời gian hoàn thành của học sinh vào bảng tính Google Sheets và xếp hạng Top 3.
-      </p>
-
-      <!-- Bước 1: Đăng nhập Google -->
-      <div class="bg-white border-2 border-emerald-200 rounded-2xl p-4 mb-4">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">Bước 1: Tài khoản Google</div>
-        <div id="sheets-auth-logged-out" class="flex flex-wrap items-center justify-between gap-3">
-          <span class="text-sm text-slate-600 font-medium">Chưa kết nối tài khoản Google</span>
-          <button type="button" class="gsi-material-button" id="setup-btnGoogleSignIn">
-            <div class="gsi-material-button-state"></div>
-            <div class="gsi-material-button-content-wrapper">
-              <div class="gsi-material-button-icon">
-                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display: block;">
-                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
-                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
-                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
-                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
-                  <path fill="none" d="M0 0h48v48H0z"></path>
-                </svg>
-              </div>
-              <span class="gsi-material-button-contents">Sign in with Google</span>
-            </div>
-          </button>
-        </div>
-        <div id="sheets-auth-logged-in" class="hidden flex flex-wrap items-center justify-between gap-2">
-          <div class="text-sm">
-            <div class="font-bold text-emerald-800" id="sheets-user-name">Đã đăng nhập</div>
-            <div class="text-xs text-slate-500" id="sheets-user-email"></div>
-          </div>
-          <button type="button" id="setup-btnGoogleSignOut" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">
-            Đăng xuất
-          </button>
-        </div>
-      </div>
-
-      <!-- Bước 2: Chọn hoặc Tạo Google Sheet -->
-      <div class="bg-white border-2 border-amber-200 rounded-2xl p-4 mb-4">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700 mb-2">Bước 2: Bảng tính Google Sheet</div>
-        <div id="sheets-current-info" class="text-sm text-slate-700 font-semibold mb-3 p-2.5 rounded-xl bg-amber-50 border border-amber-200">
-          Chưa chọn bảng tính nào.
-        </div>
-
-        <label for="sheets-id-input" class="block text-xs font-bold text-slate-600 mb-1">Dán link Google Sheet hoặc Spreadsheet ID có sẵn:</label>
-        <div class="flex gap-2 mb-3">
-          <input
-            id="sheets-id-input"
-            type="text"
-            placeholder="https://docs.google.com/spreadsheets/d/..."
-            class="flex-1 px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-emerald-500 outline-none text-base sm:text-sm font-medium bg-white"
-          />
-          <button type="button" id="btn-connect-existing-sheet" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer whitespace-nowrap">
-            Kết nối
-          </button>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-          <span class="text-xs text-slate-500 font-medium">Hoặc tạo bảng tính mới tự động có sẵn cột chuẩn:</span>
-          <button type="button" id="btn-create-new-sheet" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs cursor-pointer whitespace-nowrap shadow-sm">
-            ✨ Tạo Sheet mới
-          </button>
-        </div>
-      </div>
-
-      <div id="sheets-setup-feedback" class="hidden text-xs font-bold p-3 rounded-xl mb-4"></div>
-
-      <div class="flex justify-end gap-2">
-        <button type="button" id="btn-done-sheets-setup" class="px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-bold text-sm cursor-pointer">
-          Đóng
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL XÁC NHẬN TRƯỚC KHI GHI / TẠO GOOGLE SHEET (BẮT BUỘC) -->
-  <div id="sheets-confirm-modal" class="hidden fixed inset-0 z-[85] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="sheets-confirm-title">
-    <div class="bg-[#fffdf5] border-4 border-amber-500 rounded-3xl max-w-md w-full p-6 shadow-2xl text-slate-800 max-h-[92dvh] overflow-y-auto">
-      <h3 id="sheets-confirm-title" class="text-lg font-extrabold text-amber-800 mb-2 flex items-center gap-2">
-        <span>📝</span> Xác nhận cập nhật Google Sheets
-      </h3>
-      <p id="sheets-confirm-desc" class="text-sm text-slate-700 leading-relaxed mb-3"></p>
-      <div id="sheets-confirm-details" class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-slate-700 font-medium space-y-1 mb-5"></div>
-      <div class="flex justify-end gap-2.5">
-        <button type="button" id="btn-sheets-confirm-cancel" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm cursor-pointer">
-          Hủy
-        </button>
-        <button type="button" id="btn-sheets-confirm-ok" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm cursor-pointer shadow-sm">
-          Xác nhận
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MÀN HÌNH VINH DANH TOP 3 -->
-  <div id="podium-modal" class="hidden fixed inset-0 z-[75] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="podium-title">
-    <div class="bg-gradient-to-b from-[#fffef8] to-[#f7edd5] border-4 border-[#598938] rounded-3xl max-w-3xl w-full p-4 sm:p-5 md:p-7 shadow-2xl text-slate-800 max-h-[92dvh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3 mb-2">
-        <div>
-          <h2 id="podium-title" class="text-xl md:text-2xl font-extrabold text-[#166534] flex items-center gap-2">
-            <span>🏆</span> BẢNG VINH DANH — TOP 3 HỌC SINH CAO NHẤT
-          </h2>
-          <p class="text-xs md:text-sm text-slate-600 font-semibold mt-1">
-            Xếp hạng theo <strong>Tổng điểm (⭐)</strong> cao nhất • Nếu bằng điểm nhau sẽ xét tiêu chí phụ là <strong>Thời gian hoàn thành nhanh hơn (⏱️)</strong>
-          </p>
-        </div>
-        <button type="button" id="btn-close-podium" class="w-9 h-9 rounded-full bg-white border-2 border-slate-200 hover:bg-slate-100 text-slate-700 font-extrabold cursor-pointer flex-shrink-0">✕</button>
-      </div>
-
-      <div id="podium-sheet-meta" class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span id="podium-sheet-name">Đang kiểm tra kết nối Google Sheets...</span>
-        <div class="flex items-center gap-2">
-          <button type="button" id="podium-btn-refresh" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-800 font-bold cursor-pointer">🔄 Tải lại</button>
-          <a id="podium-link-sheet" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold no-underline">📄 Mở Google Sheet</a>
-        </div>
-      </div>
-
-      <!-- Khối nhắc kết nối Google Sheets nếu chưa kết nối -->
-      <div id="podium-auth-banner" class="hidden bg-white border-2 border-amber-300 rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="text-sm text-slate-700 font-semibold">
-          Đăng nhập Google và chọn bảng tính để tải bảng vinh danh thực tế từ Google Sheets.
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" class="gsi-material-button" id="podium-btnGoogleSignIn">
-            <div class="gsi-material-button-state"></div>
-            <div class="gsi-material-button-content-wrapper">
-              <div class="gsi-material-button-icon">
-                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display: block;">
-                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
-                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
-                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
-                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
-                  <path fill="none" d="M0 0h48v48H0z"></path>
-                </svg>
-              </div>
-              <span class="gsi-material-button-contents">Sign in with Google</span>
-            </div>
-          </button>
-          <button type="button" id="podium-btnConfigSheet" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs cursor-pointer">
-            ⚙️ Cài đặt Sheet
-          </button>
-        </div>
-      </div>
-
-      <!-- Bục vinh danh Top 3 (Hạng 2 - Hạng 1 - Hạng 3) -->
-      <div id="podium-stage" class="podium-grid">
-        <div class="podium-slot rank-2 podium-col-2" id="podium-slot-2"></div>
-        <div class="podium-slot rank-1 podium-col-1" id="podium-slot-1"></div>
-        <div class="podium-slot rank-3 podium-col-3" id="podium-slot-3"></div>
-      </div>
-
-      <!-- Hạng của học sinh hiện tại -->
-      <div id="podium-current-rank" class="hidden bg-white border-2 border-emerald-400 rounded-2xl px-4 py-2.5 mb-3 text-sm font-bold text-emerald-900 text-center"></div>
-
-      <!-- Bảng xếp hạng đầy đủ (từ hạng 4 trở đi) -->
-      <div id="podium-others-wrap" class="hidden bg-white border-2 border-amber-200 rounded-2xl p-3 mb-4">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-2">Danh sách các hạng tiếp theo</div>
-        <div class="max-h-44 overflow-auto">
-          <table class="w-full min-w-[480px] text-left text-xs md:text-sm border-collapse">
-            <thead>
-              <tr class="border-b border-amber-200 text-slate-500">
-                <th class="py-1.5 px-2">Hạng</th>
-                <th class="py-1.5 px-2">Họ và tên</th>
-                <th class="py-1.5 px-2">Lớp</th>
-                <th class="py-1.5 px-2">Huy hiệu</th>
-                <th class="py-1.5 px-2 text-right">Điểm</th>
-                <th class="py-1.5 px-2 text-right">Thời gian</th>
-              </tr>
-            </thead>
-            <tbody id="podium-others-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-        <button type="button" id="podium-btnBackSummary" class="px-5 py-2.5 rounded-xl bg-white border-2 border-slate-300 hover:bg-slate-100 text-slate-700 font-extrabold text-sm cursor-pointer">
-          ← Quay lại
-        </button>
-        <button type="button" id="podium-btnRestartAll" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm cursor-pointer shadow-md border-b-4 border-emerald-800">
-          🔄 CHƠI LẠI TỪ ĐẦU
         </button>
       </div>
     </div>
@@ -5910,6 +5589,10 @@
         document.getElementById('r1-sum-height').textContent = r1GrowthStats[r1GrowthLevel].height;
         const stars = r1FirstTryCount >= 4 ? '★★★' : (r1FirstTryCount >= 2 ? '★★☆' : '★☆☆');
         document.getElementById('r1-sum-stars').textContent = stars;
+        if (typeof updateTotalScore === 'function') updateTotalScore();
+        if (typeof window.renderRoundBadgeBox === 'function') {
+          window.renderRoundBadgeBox('r1', r1Score + r2Score + r3Score + r4Score);
+        }
         if (typeof window.markRoundPassed === 'function') window.markRoundPassed(1);
         r1SummaryOverlay.classList.remove('hidden');
         playChime(587, 1046);
@@ -6002,6 +5685,7 @@
       });
 
       btnBackLogin.addEventListener('click', () => {
+        if (typeof window.stopSummaryMusic === 'function') window.stopSummaryMusic();
         stopGlobalTimer();
         screenGame.classList.add('hidden');
         if (screenJourney) screenJourney.classList.add('hidden');
@@ -6021,9 +5705,58 @@
 
       /* ===== LOGIC VÒNG 2: THU HOẠCH QUẢ (9 CÂU HỎI BIỂU THỨC PYTHON) ===== */
 
-      function updateTotalScore() {
-        if (r1DisplayScore) r1DisplayScore.textContent = String(r1Score + r2Score + r3Score + r4Score);
+      function getOverallBadgeByScore(totalScore) {
+        const pts = Math.max(0, Number(totalScore) || 0);
+        if (pts >= 290) {
+          return { icon: '👑', title: 'Bậc Thầy Dữ Liệu Xanh', rangeLabel: 'Mức Xuất sắc (≥ 290 ⭐)', nextTitle: null, pointsToNext: 0 };
+        }
+        if (pts >= 200) {
+          return { icon: '🏆', title: 'Kỹ Sư Dữ Liệu Xanh', rangeLabel: 'Mức Giỏi (200 – 289 ⭐)', nextTitle: 'Bậc Thầy Dữ Liệu Xanh', pointsToNext: 290 - pts };
+        }
+        if (pts >= 110) {
+          return { icon: '🌿', title: 'Nông Dân Chăm Chỉ', rangeLabel: 'Mức Khá (110 – 199 ⭐)', nextTitle: 'Kỹ Sư Dữ Liệu Xanh', pointsToNext: 200 - pts };
+        }
+        if (pts >= 40) {
+          return { icon: '🌱', title: 'Người Gieo Mầm', rangeLabel: 'Mức Đạt (40 – 109 ⭐)', nextTitle: 'Nông Dân Chăm Chỉ', pointsToNext: 110 - pts };
+        }
+        return { icon: '🌾', title: 'Tập Sự Nông Trại', rangeLabel: 'Mức Khởi đầu (0 – 39 ⭐)', nextTitle: 'Người Gieo Mầm', pointsToNext: 40 - pts };
       }
+      window.getOverallBadgeByScore = getOverallBadgeByScore;
+      window.getTotalAccumulatedScore = function () {
+        return r1Score + r2Score + r3Score + r4Score;
+      };
+      window.renderRoundBadgeBox = function (prefix, totalScore) {
+        const badge = getOverallBadgeByScore(totalScore);
+        const iconEl = document.getElementById(prefix + '-badge-icon');
+        const titleEl = document.getElementById(prefix + '-badge-title');
+        const metaEl = document.getElementById(prefix + '-badge-meta');
+        if (iconEl) iconEl.textContent = badge.icon;
+        if (titleEl) titleEl.textContent = badge.title;
+        if (metaEl) {
+          metaEl.textContent = badge.nextTitle
+            ? `Tổng: ${totalScore} / 340 ⭐ • Còn ${badge.pointsToNext} ⭐ đạt ${badge.nextTitle}`
+            : `Tổng: ${totalScore} / 340 ⭐ • Danh hiệu cao nhất!`;
+        }
+      };
+
+      function updateTotalScore() {
+        const total = r1Score + r2Score + r3Score + r4Score;
+        if (r1DisplayScore) r1DisplayScore.textContent = String(total);
+        const badge = getOverallBadgeByScore(total);
+        const badgePill = document.getElementById('global-badge-pill');
+        const badgeIcon = document.getElementById('display-badge-icon');
+        const badgeTitle = document.getElementById('display-badge-title');
+        if (badgeIcon) badgeIcon.textContent = badge.icon;
+        if (badgeTitle) badgeTitle.textContent = badge.title;
+        if (badgePill) {
+          badgePill.title = badge.nextTitle
+            ? `${badge.rangeLabel} • Còn ${badge.pointsToNext} ⭐ để lên ${badge.nextTitle}`
+            : `${badge.rangeLabel} • Bạn đã đạt danh hiệu cao nhất!`;
+        }
+        const r4HudBadgeEl = document.getElementById('r4-hudBadge');
+        if (r4HudBadgeEl) r4HudBadgeEl.textContent = badge.title;
+      }
+      updateTotalScore();
       window.setRound3Score = function (val) {
         r3Score = Number(val) || 0;
         updateTotalScore();
@@ -6043,6 +5776,7 @@
       };
       window.resetRound1FromGlobal = resetRound1;
       window.resetAllGameProgress = function () {
+        if (typeof window.stopSummaryMusic === 'function') window.stopSummaryMusic();
         try {
           localStorage.removeItem('ntdlx_v1_score');
           localStorage.removeItem('ntdlx_v2_score');
@@ -6063,15 +5797,6 @@
         r3Score = 0;
         r4Score = 0;
         updateTotalScore();
-        if (typeof window.resetCurrentRunSubmissionState === 'function') {
-          window.resetCurrentRunSubmissionState();
-        }
-        const podiumModal = document.getElementById('podium-modal');
-        const setupModal = document.getElementById('sheets-setup-modal');
-        const confirmModal = document.getElementById('sheets-confirm-modal');
-        if (podiumModal) podiumModal.classList.add('hidden');
-        if (setupModal) setupModal.classList.add('hidden');
-        if (confirmModal) confirmModal.classList.add('hidden');
         setRound(1);
       };
 
@@ -6473,6 +6198,10 @@
         const pct = Math.round((r2State.firstTryCorrect.size / R2_QUESTIONS.length) * 100);
         document.getElementById('r2-sum-accuracy').textContent = `${pct}%`;
 
+        if (typeof updateTotalScore === 'function') updateTotalScore();
+        if (typeof window.renderRoundBadgeBox === 'function') {
+          window.renderRoundBadgeBox('r2', r1Score + r2Score + r3Score + r4Score);
+        }
         if (r2State.harvested.size === R2_QUESTIONS.length && typeof window.markRoundPassed === 'function') window.markRoundPassed(2);
         r2SummaryOverlay.classList.add('is-open');
       }
@@ -7657,6 +7386,10 @@
         document.getElementById('winScore').textContent = `${score} ⭐`;
         document.getElementById('winAccuracy').textContent = `${acc}%`;
         document.getElementById('winTime').textContent = formatTime(elapsedSeconds);
+        if (typeof window.renderRoundBadgeBox === 'function') {
+          const totalAcc = (typeof window.getTotalAccumulatedScore === 'function') ? window.getTotalAccumulatedScore() : score;
+          window.renderRoundBadgeBox('r3', totalAcc);
+        }
         winModal.classList.add('open');
         try {
           confetti({ particleCount: 110, spread: 85, origin: { y: 0.55 } });
@@ -7777,25 +7510,25 @@
         'try', 'while', 'with', 'yield'
       ]);
 
-      const BADGES = ['Người Gieo Mầm', 'Kỹ Sư Kiểm Kho', 'Bậc Thầy Dữ Liệu Xanh'];
-
       function getOverallBadgeByScore(totalScore) {
+        if (typeof window.getOverallBadgeByScore === 'function') {
+          return window.getOverallBadgeByScore(totalScore);
+        }
         const pts = Math.max(0, Number(totalScore) || 0);
-        if (pts >= 300) {
-          return { icon: '👑', title: 'Bậc Thầy Dữ Liệu Xanh', rangeLabel: 'Mức Xuất sắc (≥ 300 ⭐)' };
+        if (pts >= 290) {
+          return { icon: '👑', title: 'Bậc Thầy Dữ Liệu Xanh', rangeLabel: 'Mức Xuất sắc (≥ 290 ⭐)', nextTitle: null, pointsToNext: 0 };
         }
-        if (pts >= 240) {
-          return { icon: '🏆', title: 'Kỹ Sư Dữ Liệu Xanh', rangeLabel: 'Mức Giỏi (240 – 299 ⭐)' };
+        if (pts >= 200) {
+          return { icon: '🏆', title: 'Kỹ Sư Dữ Liệu Xanh', rangeLabel: 'Mức Giỏi (200 – 289 ⭐)', nextTitle: 'Bậc Thầy Dữ Liệu Xanh', pointsToNext: 290 - pts };
         }
-        if (pts >= 160) {
-          return { icon: '🌿', title: 'Nông Dân Chăm Chỉ', rangeLabel: 'Mức Khá (160 – 239 ⭐)' };
+        if (pts >= 110) {
+          return { icon: '🌿', title: 'Nông Dân Chăm Chỉ', rangeLabel: 'Mức Khá (110 – 199 ⭐)', nextTitle: 'Kỹ Sư Dữ Liệu Xanh', pointsToNext: 200 - pts };
         }
-        if (pts >= 80) {
-          return { icon: '🌱', title: 'Người Gieo Mầm', rangeLabel: 'Mức Đạt (80 – 159 ⭐)' };
+        if (pts >= 40) {
+          return { icon: '🌱', title: 'Người Gieo Mầm', rangeLabel: 'Mức Đạt (40 – 109 ⭐)', nextTitle: 'Nông Dân Chăm Chỉ', pointsToNext: 110 - pts };
         }
-        return { icon: '🌾', title: 'Tập Sự Nông Trại', rangeLabel: 'Mức Khởi đầu (< 80 ⭐)' };
+        return { icon: '🌾', title: 'Tập Sự Nông Trại', rangeLabel: 'Mức Khởi đầu (0 – 39 ⭐)', nextTitle: 'Người Gieo Mầm', pointsToNext: 40 - pts };
       }
-      window.getOverallBadgeByScore = getOverallBadgeByScore;
 
       const TASK1_CRATES = [
         {
@@ -8319,9 +8052,10 @@
 
       function updateHUD() {
         hudScore.textContent = score;
-        if (typeof window.setRound4Score === "function") window.setRound4Score(score);
+        if (typeof window.setRound4Score === 'function') window.setRound4Score(score);
         hudDone.textContent = doneTasks;
-        hudBadge.textContent = BADGES[Math.min(doneTasks, BADGES.length - 1)];
+        const totalAll = (typeof window.getTotalAccumulatedScore === 'function') ? window.getTotalAccumulatedScore() : score;
+        hudBadge.textContent = getOverallBadgeByScore(totalAll).title;
       }
 
       // --- Render Task 1 (Sequential 1 crate at a time) ---
@@ -8577,58 +8311,513 @@
         }, 1050);
       }
 
+      // --- Gentle, Cheerful Looping Summary Music (Web Audio API) ---
+      const btnDownloadResult = document.getElementById('r4-btnDownloadResult');
+      const btnSummaryMusic = document.getElementById('r4-btnSummaryMusic');
+      const downloadStatusEl = document.getElementById('r4-download-status');
+      let lastSummarySnapshot = null;
+
+      let summaryMusicPlaying = false;
+      let summaryMusicMuted = false;
+      let summaryMusicDesired = false;
+      let summaryMusicTimerId = null;
+      let summaryMusicGain = null;
+      let summaryMusicStep = 0;
+      let summaryMusicNextTime = 0;
+      let summaryUnlockBound = false;
+
+      // 8-bar cheerful, relaxing major-key kalimba/music-box loop (64 eighth-note steps at ~100 BPM)
+      const SUMMARY_MELODY = [
+        523.25, 0, 659.25, 783.99, 1046.50, 0, 783.99, 659.25,
+        587.33, 659.25, 698.46, 0, 659.25, 587.33, 523.25, 0,
+        440.00, 523.25, 659.25, 0, 698.46, 783.99, 880.00, 0,
+        783.99, 698.46, 659.25, 587.33, 523.25, 0, 392.00, 0,
+        523.25, 659.25, 783.99, 880.00, 783.99, 0, 659.25, 0,
+        698.46, 783.99, 880.00, 1046.50, 880.00, 0, 783.99, 0,
+        659.25, 783.99, 880.00, 783.99, 698.46, 659.25, 587.33, 659.25,
+        523.25, 0, 659.25, 0, 523.25, 0, 0, 0
+      ];
+      const SUMMARY_CHORDS = {
+        0:  [261.63, 329.63, 392.00], // C
+        8:  [196.00, 293.66, 392.00], // G
+        16: [220.00, 261.63, 329.63], // Am
+        24: [174.61, 261.63, 349.23], // F
+        32: [261.63, 329.63, 392.00], // C
+        40: [174.61, 220.00, 349.23], // F
+        48: [196.00, 246.94, 349.23], // G7
+        56: [261.63, 329.63, 392.00]  // C
+      };
+
+      function syncSummaryMusicBtnUI() {
+        if (!btnSummaryMusic) return;
+        const active = !summaryMusicMuted && soundEnabled;
+        btnSummaryMusic.textContent = active ? '🔊 Nhạc tổng kết: Đang phát' : '🔇 Nhạc tổng kết: Đã tắt';
+        btnSummaryMusic.classList.toggle('is-muted', !active);
+      }
+
+      function scheduleSummaryNote(freq, startTime, duration, waveType, peakGain) {
+        if (!audioCtx || !summaryMusicGain || !freq) return;
+        try {
+          const osc = audioCtx.createOscillator();
+          const noteGain = audioCtx.createGain();
+          osc.type = waveType;
+          osc.frequency.setValueAtTime(freq, startTime);
+
+          noteGain.gain.setValueAtTime(0.0001, startTime);
+          noteGain.gain.linearRampToValueAtTime(peakGain, startTime + 0.025);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+          osc.connect(noteGain);
+          noteGain.connect(summaryMusicGain);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.03);
+        } catch (e) {}
+      }
+
+      function tickSummaryMusicScheduler() {
+        if (!summaryMusicPlaying || !audioCtx || !summaryMusicGain) return;
+        if (!winModal.classList.contains('open') || summaryMusicMuted || !soundEnabled) {
+          stopSummaryMusic(false);
+          return;
+        }
+        const stepDur = 0.28; // ~107 BPM eighth notes (gentle, bouncy pace)
+        const horizon = audioCtx.currentTime + 0.35;
+        while (summaryMusicNextTime < horizon) {
+          const idx = summaryMusicStep % SUMMARY_MELODY.length;
+          const melFreq = SUMMARY_MELODY[idx];
+          if (melFreq > 0) {
+            scheduleSummaryNote(melFreq, summaryMusicNextTime, stepDur * 1.65, 'sine', 0.16);
+            scheduleSummaryNote(melFreq * 2, summaryMusicNextTime, stepDur * 0.75, 'triangle', 0.035);
+          }
+          const chord = SUMMARY_CHORDS[idx];
+          if (chord) {
+            chord.forEach((cf) => {
+              scheduleSummaryNote(cf, summaryMusicNextTime, stepDur * 7.2, 'triangle', 0.055);
+            });
+          } else if (idx % 4 === 2) {
+            // Soft off-beat pluck for cheerful lightness
+            const barBase = Math.floor(idx / 8) * 8;
+            const barChord = SUMMARY_CHORDS[barBase];
+            if (barChord && barChord[2]) {
+              scheduleSummaryNote(barChord[2], summaryMusicNextTime, stepDur * 1.1, 'sine', 0.045);
+            }
+          }
+          summaryMusicNextTime += stepDur;
+          summaryMusicStep = (summaryMusicStep + 1) % SUMMARY_MELODY.length;
+        }
+      }
+
+      function bindSummaryMusicGestureUnlock() {
+        if (summaryUnlockBound) return;
+        summaryUnlockBound = true;
+        const onUnlock = () => {
+          summaryUnlockBound = false;
+          document.removeEventListener('pointerdown', onUnlock, true);
+          document.removeEventListener('keydown', onUnlock, true);
+          if (summaryMusicDesired && winModal.classList.contains('open') && !summaryMusicMuted && soundEnabled) {
+            startSummaryMusic();
+          }
+        };
+        document.addEventListener('pointerdown', onUnlock, true);
+        document.addEventListener('keydown', onUnlock, true);
+      }
+
+      function startSummaryMusic() {
+        summaryMusicDesired = true;
+        syncSummaryMusicBtnUI();
+        if (summaryMusicMuted || !soundEnabled || !winModal.classList.contains('open')) return;
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().then(() => {
+              if (summaryMusicDesired && winModal.classList.contains('open') && !summaryMusicPlaying) {
+                startSummaryMusic();
+              }
+            }).catch(() => {});
+            bindSummaryMusicGestureUnlock();
+            if (audioCtx.state === 'suspended') return;
+          }
+          if (summaryMusicPlaying) return;
+
+          const masterGain = audioCtx.createGain();
+          const lpFilter = audioCtx.createBiquadFilter();
+          lpFilter.type = 'lowpass';
+          lpFilter.frequency.setValueAtTime(2400, audioCtx.currentTime);
+
+          masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          masterGain.gain.linearRampToValueAtTime(0.42, audioCtx.currentTime + 0.35);
+
+          masterGain.connect(lpFilter);
+          lpFilter.connect(audioCtx.destination);
+
+          summaryMusicGain = masterGain;
+          summaryMusicPlaying = true;
+          summaryMusicStep = 0;
+          summaryMusicNextTime = audioCtx.currentTime + 0.05;
+          tickSummaryMusicScheduler();
+          summaryMusicTimerId = setInterval(tickSummaryMusicScheduler, 120);
+        } catch (e) {}
+      }
+
+      function stopSummaryMusic(clearDesired = true) {
+        if (clearDesired) summaryMusicDesired = false;
+        if (summaryMusicTimerId !== null) {
+          clearInterval(summaryMusicTimerId);
+          summaryMusicTimerId = null;
+        }
+        summaryMusicPlaying = false;
+        const oldGain = summaryMusicGain;
+        summaryMusicGain = null;
+        if (oldGain && audioCtx) {
+          try {
+            const now = audioCtx.currentTime;
+            oldGain.gain.cancelScheduledValues(now);
+            oldGain.gain.setValueAtTime(Math.max(0.0001, oldGain.gain.value), now);
+            oldGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+            setTimeout(() => {
+              try { oldGain.disconnect(); } catch (e) {}
+            }, 110);
+          } catch (e) {}
+        }
+        syncSummaryMusicBtnUI();
+      }
+      window.startSummaryMusic = startSummaryMusic;
+      window.stopSummaryMusic = stopSummaryMusic;
+
+      // --- Canvas PNG Result Certificate Exporter ---
+      function drawRoundedRect(c, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        c.beginPath();
+        c.moveTo(x + rad, y);
+        c.lineTo(x + w - rad, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + rad);
+        c.lineTo(x + w, y + h - rad);
+        c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        c.lineTo(x + rad, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - rad);
+        c.lineTo(x, y + rad);
+        c.quadraticCurveTo(x, y, x + rad, y);
+        c.closePath();
+      }
+
+      function sanitizeResultFileName(name) {
+        const clean = String(name || 'Hoc-Sinh')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[đĐ]/g, (m) => (m === 'đ' ? 'd' : 'D'))
+          .replace(/[^a-zA-Z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+        return clean || 'Hoc-Sinh';
+      }
+
+      function downloadStudentResultImage() {
+        const snap = lastSummarySnapshot;
+        if (!snap) return;
+
+        const W = 1200;
+        const H = 800;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const c = canvas.getContext('2d');
+
+        // Background gradient
+        const bgGrad = c.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, '#f4fbe9');
+        bgGrad.addColorStop(0.55, '#fffdf5');
+        bgGrad.addColorStop(1, '#fef3c7');
+        c.fillStyle = bgGrad;
+        c.fillRect(0, 0, W, H);
+
+        // Outer & inner decorative borders
+        c.strokeStyle = '#2f6d24';
+        c.lineWidth = 10;
+        drawRoundedRect(c, 22, 22, W - 44, H - 44, 28);
+        c.stroke();
+
+        c.strokeStyle = '#eab308';
+        c.lineWidth = 3;
+        drawRoundedRect(c, 36, 36, W - 72, H - 72, 20);
+        c.stroke();
+
+        // Top Header Ribbon
+        const headGrad = c.createLinearGradient(60, 56, W - 60, 56);
+        headGrad.addColorStop(0, '#166534');
+        headGrad.addColorStop(0.5, '#228b22');
+        headGrad.addColorStop(1, '#15803d');
+        c.fillStyle = headGrad;
+        drawRoundedRect(c, 64, 54, W - 128, 102, 20);
+        c.fill();
+
+        c.fillStyle = '#fef08a';
+        c.font = '800 32px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+        c.textAlign = 'center';
+        c.fillText('🌿 NÔNG TRẠI DỮ LIỆU XANH 🌿', W / 2, 100);
+
+        c.fillStyle = '#ffffff';
+        c.font = '700 20px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+        c.fillText('PHIẾU KẾT QUẢ & HUY HIỆU HOÀN THÀNH BÀI 17 (PYTHON)', W / 2, 136);
+
+        // Student Info Card
+        c.fillStyle = '#ffffff';
+        c.strokeStyle = '#86efac';
+        c.lineWidth = 3;
+        drawRoundedRect(c, 64, 174, W - 128, 74, 16);
+        c.fill();
+        c.stroke();
+
+        c.fillStyle = '#14532d';
+        c.font = '800 25px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+        c.textAlign = 'center';
+        const classDisplay = snap.className ? `   •   LỚP: ${snap.className}` : '';
+        c.fillText(`🎓 HỌC SINH: ${snap.fullName.toUpperCase()}${classDisplay}`, W / 2, 220);
+
+        // Badge Achievement Banner
+        const badgeGrad = c.createLinearGradient(64, 266, W - 64, 396);
+        badgeGrad.addColorStop(0, '#fef3c7');
+        badgeGrad.addColorStop(1, '#fde68a');
+        c.fillStyle = badgeGrad;
+        c.strokeStyle = '#d97706';
+        c.lineWidth = 3.5;
+        drawRoundedRect(c, 64, 266, W - 128, 132, 20);
+        c.fill();
+        c.stroke();
+
+        // Badge Icon Circle
+        c.fillStyle = '#ffffff';
+        c.strokeStyle = '#f59e0b';
+        c.lineWidth = 3;
+        c.beginPath();
+        c.arc(146, 332, 46, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+
+        c.font = '50px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+        c.textAlign = 'center';
+        c.fillText(snap.badgeInfo.icon, 146, 350);
+
+        // Badge text left
+        c.textAlign = 'left';
+        c.fillStyle = '#92400e';
+        c.font = '800 16px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+        c.fillText(`HUY HIỆU ĐẠT ĐƯỢC • ${snap.badgeInfo.rangeLabel}`, 214, 305);
+
+        c.fillStyle = '#78350f';
+        c.font = '900 32px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+        c.fillText(snap.badgeInfo.title, 214, 344);
+
+        c.fillStyle = '#166534';
+        c.font = '700 18px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+        c.fillText(`Trao tặng cho học sinh: ${snap.fullName}${snap.className ? ' (' + snap.className + ')' : ''}`, 214, 376);
+
+        // Total Score & Time Pill on right of badge banner
+        c.fillStyle = '#ffffff';
+        c.strokeStyle = '#16a34a';
+        c.lineWidth = 3;
+        drawRoundedRect(c, 845, 286, 264, 92, 16);
+        c.fill();
+        c.stroke();
+
+        c.textAlign = 'center';
+        c.fillStyle = '#15803d';
+        c.font = '900 28px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+        c.fillText(`${snap.totalScore} / 340 ⭐`, 977, 326);
+
+        c.fillStyle = '#1d4ed8';
+        c.font = '800 17px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+        c.fillText(`⏱️ Thời gian: ${snap.timeFormatted}`, 977, 360);
+
+        // 4 Rounds Grid
+        const rounds = [
+          { title: '🌱 Vòng 1: Ươm Mầm Xanh', sub: 'Đặt tên biến & từ khóa', pts: snap.v1Text },
+          { title: '🍎 Vòng 2: Thu Hoạch Quả', sub: 'Biểu thức số học Python', pts: snap.v2Text },
+          { title: '🏷️ Vòng 3: Xưởng Dán Nhãn', sub: 'Phép toán xâu (+, *)', pts: snap.v3Text },
+          { title: '🚚 Vòng 4: Trạm Giao Hàng', sub: 'Cập nhật biến & sửa lỗi', pts: snap.v4Text }
+        ];
+        const cardW = 524;
+        const cardH = 122;
+        rounds.forEach((rd, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const x = 64 + col * (cardW + 24);
+          const y = 420 + row * (cardH + 18);
+
+          c.fillStyle = idx === 3 ? '#f0fdf4' : '#ffffff';
+          c.strokeStyle = idx === 3 ? '#16a34a' : '#d4b483';
+          c.lineWidth = 2.5;
+          drawRoundedRect(c, x, y, cardW, cardH, 16);
+          c.fill();
+          c.stroke();
+
+          c.textAlign = 'left';
+          c.fillStyle = '#1e293b';
+          c.font = '800 22px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+          c.fillText(rd.title, x + 22, y + 48);
+
+          c.fillStyle = '#64748b';
+          c.font = '600 16px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+          c.fillText(rd.sub, x + 22, y + 80);
+
+          c.fillStyle = '#fef3c7';
+          c.strokeStyle = '#f59e0b';
+          c.lineWidth = 2;
+          drawRoundedRect(c, x + cardW - 178, y + 34, 158, 54, 12);
+          c.fill();
+          c.stroke();
+
+          c.textAlign = 'center';
+          c.fillStyle = '#b45309';
+          c.font = '800 20px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+          c.fillText(rd.pts, x + cardW - 99, y + 68);
+        });
+
+        // Footer
+        c.fillStyle = '#475569';
+        c.font = '700 16px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+        c.textAlign = 'left';
+        c.fillText(`📅 Hoàn thành lúc: ${snap.completedAt}`, 72, 742);
+
+        c.textAlign = 'right';
+        c.fillStyle = '#166534';
+        c.font = '800 17px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+        c.fillText('🤖 Robot Py chứng nhận • Nông Trại Dữ Liệu Xanh', W - 72, 742);
+
+        const fileName = `Ket-qua-Nong-Trai-Du-Lieu-Xanh-${sanitizeResultFileName(snap.fullName)}.png`;
+        const triggerUrl = (url, shouldRevoke) => {
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          if (shouldRevoke) setTimeout(() => URL.revokeObjectURL(url), 2500);
+          if (downloadStatusEl) {
+            downloadStatusEl.textContent = `✅ Đã tải ảnh kết quả "${fileName}" thành công!`;
+            downloadStatusEl.style.color = '#15803d';
+          }
+          playSuccess();
+        };
+
+        if (typeof canvas.toBlob === 'function') {
+          canvas.toBlob((blob) => {
+            if (blob) {
+              triggerUrl(URL.createObjectURL(blob), true);
+            } else {
+              triggerUrl(canvas.toDataURL('image/png'), false);
+            }
+          }, 'image/png');
+        } else {
+          triggerUrl(canvas.toDataURL('image/png'), false);
+        }
+      }
+
+      if (btnDownloadResult) {
+        btnDownloadResult.addEventListener('click', downloadStudentResultImage);
+      }
+      if (btnSummaryMusic) {
+        btnSummaryMusic.addEventListener('click', () => {
+          summaryMusicMuted = !summaryMusicMuted;
+          if (summaryMusicMuted) {
+            stopSummaryMusic(true);
+          } else {
+            if (!soundEnabled) {
+              soundEnabled = true;
+              btnSound.textContent = '🔊';
+            }
+            startSummaryMusic();
+          }
+        });
+      }
+
       function showWinModal(fromTimeout = false) {
         if (!fromTimeout && typeof window.markRoundPassed === 'function') window.markRoundPassed(4);
         const live = (typeof window.getAllRoundScores === 'function') ? window.getAllRoundScores() : { r1: 0, r2: 0, r3: 0, r4: score };
         const statuses = (typeof window.getRoundStatuses === 'function') ? window.getRoundStatuses() : {};
-        let s1 = live.r1 || 0, s2 = live.r2 || 0, s3 = live.r3 || 0;
+        const s1 = live.r1 || 0;
+        const s2 = live.r2 || 0;
+        const s3 = live.r3 || 0;
         try {
-          if (!s1) s1 = Number(localStorage.getItem('ntdlx_v1_score')) || 0;
-          if (!s2) s2 = Number(localStorage.getItem('ntdlx_v2_score')) || 0;
-          if (!s3) s3 = Number(localStorage.getItem('ntdlx_v3_score')) || 0;
           localStorage.setItem('ntdlx_v4_score', String(score));
         } catch (e) {}
 
-        document.getElementById('r4-ptsV1').textContent = statuses[1] === 'failed' ? `${s1} ⭐ (Hết giờ)` : (s1 > 0 ? `${s1} ⭐` : 'Chưa chơi');
-        document.getElementById('r4-ptsV2').textContent = statuses[2] === 'failed' ? `${s2} ⭐ (Hết giờ)` : (s2 > 0 ? `${s2} ⭐` : 'Chưa chơi');
-        document.getElementById('r4-ptsV3').textContent = statuses[3] === 'failed' ? `${s3} ⭐ (Hết giờ)` : (s3 > 0 ? `${s3} ⭐` : 'Chưa chơi');
-        document.getElementById('r4-ptsV4').textContent = statuses[4] === 'failed' ? `${score} ⭐ (Hết giờ)` : `${score} ⭐`;
+        const v1Text = statuses[1] === 'failed' ? `${s1} ⭐ (Hết giờ)` : (s1 > 0 ? `${s1} ⭐` : 'Chưa chơi');
+        const v2Text = statuses[2] === 'failed' ? `${s2} ⭐ (Hết giờ)` : (s2 > 0 ? `${s2} ⭐` : 'Chưa chơi');
+        const v3Text = statuses[3] === 'failed' ? `${s3} ⭐ (Hết giờ)` : (s3 > 0 ? `${s3} ⭐` : 'Chưa chơi');
+        const v4Text = statuses[4] === 'failed' ? `${score} ⭐ (Hết giờ)` : `${score} ⭐`;
+
+        document.getElementById('r4-ptsV1').textContent = v1Text;
+        document.getElementById('r4-ptsV2').textContent = v2Text;
+        document.getElementById('r4-ptsV3').textContent = v3Text;
+        document.getElementById('r4-ptsV4').textContent = v4Text;
+
+        const player = (typeof window.getCurrentPlayerInfo === 'function')
+          ? window.getCurrentPlayerInfo()
+          : { fullName: 'Học sinh', className: '' };
+        const playerNameEl = document.getElementById('r4-winPlayerName');
+        const playerClassEl = document.getElementById('r4-winPlayerClass');
+        const badgeStudentEl = document.getElementById('r4-winBadgeStudent');
+        if (playerNameEl) playerNameEl.textContent = player.fullName || 'Học sinh';
+        if (playerClassEl) playerClassEl.textContent = player.className || 'Chưa nhập lớp';
+        if (badgeStudentEl) {
+          badgeStudentEl.textContent = player.className
+            ? `${player.fullName} (Lớp ${player.className})`
+            : (player.fullName || 'Học sinh');
+        }
 
         const total = s1 + s2 + s3 + score;
         const totalTimeSec = (typeof window.getTotalTimeUsedSeconds === 'function') ? window.getTotalTimeUsedSeconds() : 0;
         const badgeInfo = getOverallBadgeByScore(total);
         const badgeTitle = badgeInfo.title;
-        document.getElementById('r4-winTotalScore').textContent = `Tổng: ${total} ⭐`;
+        document.getElementById('r4-winTotalScore').textContent = `Tổng: ${total} / 340 ⭐`;
         document.getElementById('r4-winBadge').textContent = badgeTitle;
         const winBadgeIcon = document.getElementById('r4-winBadgeIcon');
         if (winBadgeIcon) winBadgeIcon.textContent = badgeInfo.icon;
         const winBadgeSub = document.getElementById('r4-winBadgeSub');
         if (winBadgeSub) winBadgeSub.textContent = `Huy hiệu đạt được • ${badgeInfo.rangeLabel}`;
+
+        const m = Math.floor(totalTimeSec / 60);
+        const s = totalTimeSec % 60;
+        const timeFormatted = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} (${totalTimeSec}s)`;
         const timeBadge = document.getElementById('r4-winTotalTime');
         if (timeBadge) {
-          const m = Math.floor(totalTimeSec / 60);
-          const s = totalTimeSec % 60;
-          timeBadge.textContent = `⏱️ Thời gian: ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} (${totalTimeSec}s)`;
+          timeBadge.textContent = `⏱️ Thời gian: ${timeFormatted}`;
         }
-        if (typeof window.onAllRoundsFinishedSummary === 'function') {
-          const player = (typeof window.getCurrentPlayerInfo === 'function') ? window.getCurrentPlayerInfo() : { fullName: 'Học sinh', className: '' };
-          window.onAllRoundsFinishedSummary({
-            fullName: player.fullName,
-            className: player.className,
-            s1,
-            s2,
-            s3,
-            s4: score,
-            totalScore: total,
-            totalTimeSec,
-            badge: badgeTitle
-          });
+
+        if (downloadStatusEl) {
+          downloadStatusEl.textContent = 'Tải về ảnh PNG chứng nhận ghi đầy đủ họ tên, lớp, điểm 4 vòng và huy hiệu của bạn.';
+          downloadStatusEl.style.color = '#475569';
         }
+
+        lastSummarySnapshot = {
+          fullName: player.fullName || 'Học sinh',
+          className: player.className || '',
+          s1,
+          s2,
+          s3,
+          s4: score,
+          v1Text,
+          v2Text,
+          v3Text,
+          v4Text,
+          totalScore: total,
+          totalTimeSec,
+          timeFormatted,
+          badgeInfo,
+          completedAt: new Date().toLocaleString('vi-VN')
+        };
+
         winModal.classList.add('open');
+        summaryMusicMuted = false;
+        startSummaryMusic();
       }
       window.showR4FinalSummary = function () { showWinModal(true); };
 
       function initGame() {
+        stopSummaryMusic(true);
         task1Idx = 0;
         task1Choice = null;
         task1FixText = '';
@@ -8654,11 +8843,17 @@
       btnSound.addEventListener('click', () => {
         soundEnabled = !soundEnabled;
         btnSound.textContent = soundEnabled ? '🔊' : '🔇';
+        if (!soundEnabled) {
+          stopSummaryMusic(false);
+        } else if (summaryMusicDesired && !summaryMusicMuted && winModal.classList.contains('open')) {
+          startSummaryMusic();
+        }
       });
       btnHelp.addEventListener('click', () => helpModal.classList.add('open'));
       btnCloseHelp.addEventListener('click', () => helpModal.classList.remove('open'));
       btnReset.addEventListener('click', initGame);
       function restartFromBeginning() {
+        stopSummaryMusic(true);
         if (typeof window.resetAllGameProgress === 'function') {
           window.resetAllGameProgress();
           return;
@@ -8676,6 +8871,7 @@
       btnRestartAll.addEventListener('click', restartFromBeginning);
       btnBackToStart.addEventListener('click', restartFromBeginning);
       btnExitGame.addEventListener('click', () => {
+        stopSummaryMusic(true);
         winModal.classList.remove('open');
         exitModal.classList.add('open');
       });
@@ -8688,6 +8884,7 @@
         }
       };
       window.onRound4Leave = () => {
+        stopSummaryMusic(true);
         r4AnimActive = false;
         if (r4RafId) {
           cancelAnimationFrame(r4RafId);
@@ -8700,772 +8897,7 @@
     })();
   </script>
 
-  <!-- GOOGLE SHEETS (FIREBASE AUTH) + MÀN HÌNH VINH DANH TOP 3 -->
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
-    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
-
-    const SCOPES = ['https://www.googleapis.com/auth/spreadsheets'];
-    const SHEET_ID_STORAGE_KEY = 'ntdlx_google_sheet_id';
-    const HEADERS = [
-      'Thời điểm nộp',
-      'Họ và tên',
-      'Lớp',
-      'Tổng điểm',
-      'Thời gian (giây)',
-      'Thời gian (mm:ss)',
-      'Vòng 1',
-      'Vòng 2',
-      'Vòng 3',
-      'Vòng 4',
-      'Huy hiệu'
-    ];
-
-    function resolveBadgeByScore(scoreVal, savedBadge = '') {
-      const clean = String(savedBadge || '').trim();
-      if (clean) return clean;
-      if (typeof window.getOverallBadgeByScore === 'function') {
-        return window.getOverallBadgeByScore(scoreVal).title;
-      }
-      const pts = Math.max(0, Number(scoreVal) || 0);
-      if (pts >= 300) return 'Bậc Thầy Dữ Liệu Xanh';
-      if (pts >= 240) return 'Kỹ Sư Dữ Liệu Xanh';
-      if (pts >= 160) return 'Nông Dân Chăm Chỉ';
-      if (pts >= 80) return 'Người Gieo Mầm';
-      return 'Tập Sự Nông Trại';
-    }
-
-    let firebaseAuth = null;
-    let googleProvider = null;
-    let currentUser = null;
-    // Cache access token strictly in memory (never localStorage/sessionStorage)
-    let cachedAccessToken = null;
-    let isSigningIn = false;
-
-    let spreadsheetId = '';
-    try {
-      spreadsheetId = localStorage.getItem(SHEET_ID_STORAGE_KEY) || '';
-    } catch (e) {}
-    let spreadsheetMeta = { title: '', firstSheetTitle: '' };
-
-    let currentRunResult = null;
-    let hasSavedCurrentRun = false;
-    let isSavingToSheet = false;
-    let leaderboardEntries = [];
-    let confirmPendingAction = null;
-
-    // DOM refs
-    const btnHeaderSheets = document.getElementById('btn-open-sheets-setup');
-    const btnHeaderPodium = document.getElementById('btn-open-podium');
-
-    const r4SheetsStatus = document.getElementById('r4-sheets-status');
-    const r4BtnGoogleSignIn = document.getElementById('r4-btnGoogleSignIn');
-    const r4BtnSaveToSheet = document.getElementById('r4-btnSaveToSheet');
-    const r4BtnConfigSheet = document.getElementById('r4-btnConfigSheet');
-    const r4BtnOpenPodium = document.getElementById('r4-btnOpenPodium');
-
-    const setupModal = document.getElementById('sheets-setup-modal');
-    const btnCloseSetup = document.getElementById('btn-close-sheets-setup');
-    const btnDoneSetup = document.getElementById('btn-done-sheets-setup');
-    const setupAuthOut = document.getElementById('sheets-auth-logged-out');
-    const setupAuthIn = document.getElementById('sheets-auth-logged-in');
-    const setupBtnSignIn = document.getElementById('setup-btnGoogleSignIn');
-    const setupBtnSignOut = document.getElementById('setup-btnGoogleSignOut');
-    const setupUserName = document.getElementById('sheets-user-name');
-    const setupUserEmail = document.getElementById('sheets-user-email');
-    const setupCurrentInfo = document.getElementById('sheets-current-info');
-    const setupIdInput = document.getElementById('sheets-id-input');
-    const btnConnectExisting = document.getElementById('btn-connect-existing-sheet');
-    const btnCreateNew = document.getElementById('btn-create-new-sheet');
-    const setupFeedback = document.getElementById('sheets-setup-feedback');
-
-    const confirmModal = document.getElementById('sheets-confirm-modal');
-    const confirmTitle = document.getElementById('sheets-confirm-title');
-    const confirmDesc = document.getElementById('sheets-confirm-desc');
-    const confirmDetails = document.getElementById('sheets-confirm-details');
-    const btnConfirmCancel = document.getElementById('btn-sheets-confirm-cancel');
-    const btnConfirmOk = document.getElementById('btn-sheets-confirm-ok');
-
-    const podiumModal = document.getElementById('podium-modal');
-    const btnClosePodium = document.getElementById('btn-close-podium');
-    const podiumBtnBackSummary = document.getElementById('podium-btnBackSummary');
-    const podiumBtnRestartAll = document.getElementById('podium-btnRestartAll');
-    const podiumSheetName = document.getElementById('podium-sheet-name');
-    const podiumBtnRefresh = document.getElementById('podium-btn-refresh');
-    const podiumLinkSheet = document.getElementById('podium-link-sheet');
-    const podiumAuthBanner = document.getElementById('podium-auth-banner');
-    const podiumBtnSignIn = document.getElementById('podium-btnGoogleSignIn');
-    const podiumBtnConfigSheet = document.getElementById('podium-btnConfigSheet');
-    const podiumSlot1 = document.getElementById('podium-slot-1');
-    const podiumSlot2 = document.getElementById('podium-slot-2');
-    const podiumSlot3 = document.getElementById('podium-slot-3');
-    const podiumCurrentRank = document.getElementById('podium-current-rank');
-    const podiumOthersWrap = document.getElementById('podium-others-wrap');
-    const podiumOthersTbody = document.getElementById('podium-others-tbody');
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function fmtSeconds(sec) {
-      const s = Math.max(0, Math.round(Number(sec) || 0));
-      const m = Math.floor(s / 60);
-      const rem = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
-    }
-
-    function parseTimeToSeconds(secVal, mmssVal) {
-      const num = Number(secVal);
-      if (Number.isFinite(num) && num >= 0 && String(secVal).trim() !== '') {
-        return Math.round(num);
-      }
-      const str = String(mmssVal || '').trim();
-      const m = str.match(/^(\d+):(\d{1,2})$/);
-      if (m) {
-        return Number(m[1]) * 60 + Number(m[2]);
-      }
-      return 999999;
-    }
-
-    function extractSpreadsheetId(raw) {
-      const text = String(raw || '').trim();
-      if (!text) return '';
-      const urlMatch = text.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-      if (urlMatch) return urlMatch[1];
-      return text;
-    }
-
-    function showSetupFeedback(msg, isError = false) {
-      if (!setupFeedback) return;
-      setupFeedback.textContent = msg;
-      setupFeedback.className = isError
-        ? 'text-xs font-bold p-3 rounded-xl mb-4 bg-rose-50 text-rose-700 border border-rose-200'
-        : 'text-xs font-bold p-3 rounded-xl mb-4 bg-emerald-50 text-emerald-700 border border-emerald-200';
-      setupFeedback.classList.remove('hidden');
-    }
-
-    function openConfirmDialog({ title, desc, detailsHtml, okLabel, onConfirm }) {
-      confirmTitle.innerHTML = title;
-      confirmDesc.textContent = desc;
-      confirmDetails.innerHTML = detailsHtml;
-      btnConfirmOk.textContent = okLabel || 'Xác nhận';
-      confirmPendingAction = onConfirm;
-      confirmModal.classList.remove('hidden');
-    }
-
-    btnConfirmCancel.addEventListener('click', () => {
-      confirmPendingAction = null;
-      confirmModal.classList.add('hidden');
-    });
-
-    btnConfirmOk.addEventListener('click', async () => {
-      const action = confirmPendingAction;
-      confirmPendingAction = null;
-      confirmModal.classList.add('hidden');
-      if (typeof action === 'function') {
-        await action();
-      }
-    });
-
-    async function initFirebaseAuth() {
-      try {
-        const resp = await fetch('/firebase-applet-config.json');
-        if (!resp.ok) throw new Error('Không tải được cấu hình Firebase');
-        const config = await resp.json();
-        const app = initializeApp(config);
-        firebaseAuth = getAuth(app);
-        googleProvider = new GoogleAuthProvider();
-        SCOPES.forEach((s) => googleProvider.addScope(s));
-
-        onAuthStateChanged(firebaseAuth, async (user) => {
-          currentUser = user || null;
-          if (!user) {
-            cachedAccessToken = null;
-          } else if (!cachedAccessToken && !isSigningIn) {
-            cachedAccessToken = null;
-          }
-          syncSheetsUI();
-          if (cachedAccessToken && spreadsheetId && !spreadsheetMeta.firstSheetTitle) {
-            try {
-              await loadSpreadsheetMetadata(spreadsheetId);
-            } catch (e) {}
-          }
-        });
-      } catch (err) {
-        console.error('Firebase init error:', err);
-        syncSheetsUI();
-      }
-    }
-
-    async function signInWithGoogle() {
-      if (!firebaseAuth || !googleProvider) {
-        showSetupFeedback('Chưa sẵn sàng xác thực Google. Vui lòng thử lại.', true);
-        return null;
-      }
-      try {
-        isSigningIn = true;
-        const result = await signInWithPopup(firebaseAuth, googleProvider);
-        const credential = GoogleAuthProvider.credentialFromResult(result);
-        if (!credential || !credential.accessToken) {
-          throw new Error('Không lấy được quyền truy cập Google Sheets.');
-        }
-        cachedAccessToken = credential.accessToken;
-        currentUser = result.user;
-        if (spreadsheetId) {
-          try {
-            await loadSpreadsheetMetadata(spreadsheetId);
-          } catch (e) {}
-        }
-        syncSheetsUI();
-        return cachedAccessToken;
-      } catch (err) {
-        console.error('Google Sign-In error:', err);
-        showSetupFeedback('Đăng nhập Google không thành công: ' + (err.message || err), true);
-        return null;
-      } finally {
-        isSigningIn = false;
-      }
-    }
-
-    async function signOutGoogle() {
-      if (!firebaseAuth) return;
-      await signOut(firebaseAuth);
-      cachedAccessToken = null;
-      currentUser = null;
-      spreadsheetMeta = { title: '', firstSheetTitle: '' };
-      syncSheetsUI();
-    }
-
-    function handleAuthExpired() {
-      cachedAccessToken = null;
-      syncSheetsUI();
-    }
-
-    async function sheetsFetch(url, options = {}) {
-      if (!cachedAccessToken) {
-        throw new Error('Cần đăng nhập Google để truy cập Google Sheets.');
-      }
-      const res = await fetch(url, {
-        ...options,
-        headers: {
-          'Authorization': `Bearer ${cachedAccessToken}`,
-          'Content-Type': 'application/json',
-          ...(options.headers || {})
-        }
-      });
-      if (res.status === 401) {
-        handleAuthExpired();
-        throw new Error('Phiên đăng nhập Google đã hết hạn. Vui lòng nhấn Sign in with Google lại.');
-      }
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        const msg = data?.error?.message || `Lỗi Google Sheets (${res.status})`;
-        throw new Error(msg);
-      }
-      return data;
-    }
-
-    async function loadSpreadsheetMetadata(id) {
-      const cleanId = extractSpreadsheetId(id);
-      if (!cleanId) throw new Error('Mã Spreadsheet ID không hợp lệ.');
-      const meta = await sheetsFetch(
-        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(cleanId)}?fields=properties.title,sheets.properties(sheetId,title)`
-      );
-      const firstSheet = meta.sheets && meta.sheets[0] && meta.sheets[0].properties;
-      if (!firstSheet || !firstSheet.title) {
-        throw new Error('Không tìm thấy trang tính (tab) nào trong Google Sheet này.');
-      }
-      spreadsheetId = cleanId;
-      spreadsheetMeta = {
-        title: meta.properties?.title || 'Google Sheet',
-        firstSheetTitle: firstSheet.title
-      };
-      try { localStorage.setItem(SHEET_ID_STORAGE_KEY, spreadsheetId); } catch (e) {}
-      syncSheetsUI();
-      return spreadsheetMeta;
-    }
-
-    async function createNewSpreadsheet() {
-      const created = await sheetsFetch('https://sheets.googleapis.com/v4/spreadsheets', {
-        method: 'POST',
-        body: JSON.stringify({
-          properties: {
-            title: 'Nông Trại Dữ Liệu Xanh - Kết quả học sinh'
-          },
-          sheets: [
-            {
-              properties: { title: 'Kết quả' }
-            }
-          ]
-        })
-      });
-      const newId = created.spreadsheetId;
-      const tabTitle = created.sheets?.[0]?.properties?.title || 'Kết quả';
-      spreadsheetId = newId;
-      spreadsheetMeta = {
-        title: created.properties?.title || 'Nông Trại Dữ Liệu Xanh - Kết quả học sinh',
-        firstSheetTitle: tabTitle
-      };
-      try { localStorage.setItem(SHEET_ID_STORAGE_KEY, spreadsheetId); } catch (e) {}
-      await sheetsFetch(
-        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(tabTitle + '!A1:K1')}?valueInputOption=USER_ENTERED`,
-        {
-          method: 'PUT',
-          body: JSON.stringify({ values: [HEADERS] })
-        }
-      );
-      if (setupIdInput) setupIdInput.value = spreadsheetId;
-      syncSheetsUI();
-      return spreadsheetMeta;
-    }
-
-    async function ensureHeaderRow() {
-      if (!spreadsheetMeta.firstSheetTitle) {
-        await loadSpreadsheetMetadata(spreadsheetId);
-      }
-      const tab = spreadsheetMeta.firstSheetTitle;
-      const existing = await sheetsFetch(
-        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(tab + '!A1:K1')}`
-      );
-      if (!existing.values || existing.values.length === 0 || existing.values[0].length < HEADERS.length) {
-        await sheetsFetch(
-          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(tab + '!A1:K1')}?valueInputOption=USER_ENTERED`,
-          {
-            method: 'PUT',
-            body: JSON.stringify({ values: [HEADERS] })
-          }
-        );
-      }
-    }
-
-    async function appendRunResultToSheet(run) {
-      await ensureHeaderRow();
-      const tab = spreadsheetMeta.firstSheetTitle;
-      const nowStr = new Date().toLocaleString('vi-VN');
-      const totalScoreVal = Number(run.totalScore) || 0;
-      const row = [
-        nowStr,
-        run.fullName,
-        run.className,
-        totalScoreVal,
-        Number(run.totalTimeSec) || 0,
-        fmtSeconds(run.totalTimeSec),
-        Number(run.s1) || 0,
-        Number(run.s2) || 0,
-        Number(run.s3) || 0,
-        Number(run.s4) || 0,
-        resolveBadgeByScore(totalScoreVal, run.badge)
-      ];
-      await sheetsFetch(
-        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(tab + '!A:K')}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
-        {
-          method: 'POST',
-          body: JSON.stringify({ values: [row] })
-        }
-      );
-    }
-
-    async function fetchAndRankLeaderboard() {
-      if (!cachedAccessToken || !spreadsheetId) {
-        leaderboardEntries = [];
-        return [];
-      }
-      if (!spreadsheetMeta.firstSheetTitle) {
-        await loadSpreadsheetMetadata(spreadsheetId);
-      }
-      const tab = spreadsheetMeta.firstSheetTitle;
-      const res = await sheetsFetch(
-        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(tab + '!A2:K1000')}?valueRenderOption=UNFORMATTED_VALUE`
-      );
-      const rows = Array.isArray(res.values) ? res.values : [];
-      const parsed = [];
-      rows.forEach((r, idx) => {
-        const name = String(r[1] ?? '').trim();
-        if (!name) return;
-        const cls = String(r[2] ?? '').trim();
-        const score = Number(r[3]);
-        const validScore = Number.isFinite(score) ? score : 0;
-        const timeSec = parseTimeToSeconds(r[4], r[5]);
-        const badge = resolveBadgeByScore(validScore, r[10]);
-        parsed.push({
-          rowIndex: idx,
-          submittedAt: String(r[0] ?? ''),
-          fullName: name,
-          className: cls,
-          score: validScore,
-          timeSec,
-          badge
-        });
-      });
-
-      parsed.sort((a, b) => {
-        if (b.score !== a.score) return b.score - a.score;
-        if (a.timeSec !== b.timeSec) return a.timeSec - b.timeSec;
-        return a.rowIndex - b.rowIndex;
-      });
-
-      leaderboardEntries = parsed;
-      return parsed;
-    }
-
-    function renderPodiumUI() {
-      const hasAuthAndSheet = Boolean(cachedAccessToken && spreadsheetId);
-      podiumAuthBanner.classList.toggle('hidden', hasAuthAndSheet);
-
-      if (spreadsheetId) {
-        podiumLinkSheet.href = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(spreadsheetId)}`;
-        podiumLinkSheet.classList.remove('hidden');
-      } else {
-        podiumLinkSheet.classList.add('hidden');
-      }
-
-      if (!cachedAccessToken) {
-        podiumSheetName.textContent = 'Chưa đăng nhập Google Sheets';
-      } else if (!spreadsheetId) {
-        podiumSheetName.textContent = 'Đã đăng nhập Google — hãy Chọn hoặc Tạo bảng tính';
-      } else {
-        podiumSheetName.textContent = `Bảng tính: ${spreadsheetMeta.title || spreadsheetId} (${spreadsheetMeta.firstSheetTitle || '...'})`;
-      }
-
-      const renderSlot = (slotEl, rankNum, entry, tieNote) => {
-        const medal = rankNum === 1 ? '🥇' : (rankNum === 2 ? '🥈' : '🥉');
-        if (!entry) {
-          slotEl.innerHTML = `
-            <div class="podium-card opacity-75">
-              <div class="podium-medal">${medal}</div>
-              <div class="podium-name text-slate-400">Chưa có học sinh</div>
-              <div class="podium-class">---</div>
-              <div class="podium-metrics">
-                <span class="podium-score-pill opacity-60">0 ⭐</span>
-                <span class="podium-time-pill opacity-60">⏱️ --:--</span>
-              </div>
-            </div>
-            <div class="podium-pedestal">HẠNG ${rankNum}</div>
-          `;
-          return;
-        }
-        slotEl.innerHTML = `
-          <div class="podium-card">
-            <div class="podium-medal">${medal}</div>
-            <div class="podium-name">${escapeHtml(entry.fullName)}</div>
-            <div class="podium-class">${entry.className ? 'Lớp ' + escapeHtml(entry.className) : 'Học sinh'}</div>
-            <div class="podium-metrics">
-              <span class="podium-score-pill">${entry.score} ⭐</span>
-              <span class="podium-time-pill">⏱️ ${entry.timeSec < 999999 ? `${fmtSeconds(entry.timeSec)} (${entry.timeSec}s)` : '--:--'}</span>
-            </div>
-            <div class="text-[11px] font-bold text-amber-800 mt-1.5">🏅 ${escapeHtml(entry.badge || resolveBadgeByScore(entry.score))}</div>
-            ${tieNote ? `<div class="podium-tie-badge">${escapeHtml(tieNote)}</div>` : ''}
-          </div>
-          <div class="podium-pedestal">HẠNG ${rankNum}</div>
-        `;
-      };
-
-      const top1 = leaderboardEntries[0] || null;
-      const top2 = leaderboardEntries[1] || null;
-      const top3 = leaderboardEntries[2] || null;
-
-      const tie1 = top1 && top2 && top1.score === top2.score ? '⚡ Bằng điểm — nhanh nhất' : '';
-      const tie2 = top2 && ((top1 && top1.score === top2.score) || (top3 && top2.score === top3.score)) ? '⚡ Xét tiêu chí thời gian' : '';
-      const tie3 = top3 && top2 && top2.score === top3.score ? '⚡ Xét tiêu chí thời gian' : '';
-
-      renderSlot(podiumSlot1, 1, top1, tie1);
-      renderSlot(podiumSlot2, 2, top2, tie2);
-      renderSlot(podiumSlot3, 3, top3, tie3);
-
-      // Show current student rank if saved or matched
-      if (currentRunResult && leaderboardEntries.length > 0) {
-        const myIdx = leaderboardEntries.findIndex(
-          (e) =>
-            e.fullName.toLowerCase() === currentRunResult.fullName.toLowerCase() &&
-            e.className.toLowerCase() === currentRunResult.className.toLowerCase() &&
-            e.score === currentRunResult.totalScore &&
-            e.timeSec === currentRunResult.totalTimeSec
-        );
-        if (myIdx !== -1) {
-          podiumCurrentRank.textContent = `🎯 Vị trí của bạn (${currentRunResult.fullName}): Hạng #${myIdx + 1} / ${leaderboardEntries.length} • ${currentRunResult.totalScore} ⭐ • 🏅 ${resolveBadgeByScore(currentRunResult.totalScore, currentRunResult.badge)} • ⏱️ ${fmtSeconds(currentRunResult.totalTimeSec)}`;
-          podiumCurrentRank.classList.remove('hidden');
-        } else {
-          podiumCurrentRank.classList.add('hidden');
-        }
-      } else {
-        podiumCurrentRank.classList.add('hidden');
-      }
-
-      if (leaderboardEntries.length > 3) {
-        podiumOthersWrap.classList.remove('hidden');
-        podiumOthersTbody.innerHTML = leaderboardEntries
-          .slice(3)
-          .map((e, idx) => `
-            <tr class="border-b border-amber-100">
-              <td class="py-1.5 px-2 font-extrabold text-slate-600">#${idx + 4}</td>
-              <td class="py-1.5 px-2 font-bold text-slate-800">${escapeHtml(e.fullName)}</td>
-              <td class="py-1.5 px-2 text-slate-600">${escapeHtml(e.className || '---')}</td>
-              <td class="py-1.5 px-2 font-semibold text-amber-800">${escapeHtml(e.badge || resolveBadgeByScore(e.score))}</td>
-              <td class="py-1.5 px-2 text-right font-extrabold text-emerald-700">${e.score} ⭐</td>
-              <td class="py-1.5 px-2 text-right font-semibold text-blue-700">${e.timeSec < 999999 ? fmtSeconds(e.timeSec) : '--:--'}</td>
-            </tr>
-          `)
-          .join('');
-      } else {
-        podiumOthersWrap.classList.add('hidden');
-        podiumOthersTbody.innerHTML = '';
-      }
-    }
-
-    async function openPodiumScreen() {
-      podiumModal.classList.remove('hidden');
-      renderPodiumUI();
-      if (cachedAccessToken && spreadsheetId) {
-        podiumSheetName.textContent = '⏳ Đang tải bảng vinh danh từ Google Sheets...';
-        try {
-          await fetchAndRankLeaderboard();
-          renderPodiumUI();
-          if (leaderboardEntries.length > 0 && typeof confetti === 'function') {
-            confetti({ particleCount: 90, spread: 80, origin: { y: 0.55 } });
-          }
-        } catch (err) {
-          podiumSheetName.textContent = '❌ Không tải được dữ liệu: ' + (err.message || err);
-        }
-      }
-    }
-
-    function syncSheetsUI() {
-      const hasToken = Boolean(cachedAccessToken);
-      const hasSheet = Boolean(spreadsheetId);
-
-      if (btnHeaderSheets) {
-        btnHeaderSheets.textContent = hasToken && hasSheet
-          ? '✅ Đã kết nối Sheet'
-          : (hasToken ? '📊 Chọn Google Sheet' : '📊 Google Sheets');
-      }
-
-      if (setupAuthOut && setupAuthIn) {
-        setupAuthOut.classList.toggle('hidden', hasToken);
-        setupAuthIn.classList.toggle('hidden', !hasToken);
-        if (hasToken && currentUser) {
-          setupUserName.textContent = currentUser.displayName || 'Tài khoản Google';
-          setupUserEmail.textContent = currentUser.email || '';
-        }
-      }
-
-      if (setupCurrentInfo) {
-        if (hasSheet) {
-          setupCurrentInfo.innerHTML = `✅ Đang chọn: <strong>${escapeHtml(spreadsheetMeta.title || spreadsheetId)}</strong>${spreadsheetMeta.firstSheetTitle ? ` (trang tính: <code>${escapeHtml(spreadsheetMeta.firstSheetTitle)}</code>)` : ''}`;
-        } else {
-          setupCurrentInfo.textContent = 'Chưa chọn bảng tính nào.';
-        }
-      }
-
-      if (r4BtnGoogleSignIn && r4BtnSaveToSheet && r4SheetsStatus) {
-        r4BtnGoogleSignIn.classList.toggle('hidden', hasToken);
-        r4BtnSaveToSheet.classList.toggle('hidden', !hasToken);
-
-        if (!hasToken) {
-          r4SheetsStatus.textContent = 'Đăng nhập Google để lưu kết quả vào Google Sheets và xem màn hình vinh danh Top 3.';
-        } else if (!hasSheet) {
-          r4SheetsStatus.textContent = 'Đã đăng nhập Google! Nhấn "Chọn / Tạo Sheet" để chọn bảng tính lưu kết quả.';
-          r4BtnSaveToSheet.disabled = true;
-        } else if (hasSavedCurrentRun) {
-          r4SheetsStatus.innerHTML = `✅ Đã lưu kết quả của <strong>${escapeHtml(currentRunResult?.fullName || '')}</strong> vào Google Sheet <strong>${escapeHtml(spreadsheetMeta.title || spreadsheetId)}</strong>!`;
-          r4BtnSaveToSheet.disabled = true;
-          r4BtnSaveToSheet.textContent = '✅ ĐÃ LƯU VÀO GOOGLE SHEET';
-        } else {
-          r4SheetsStatus.innerHTML = `Sẵn sàng lưu vào: <strong>${escapeHtml(spreadsheetMeta.title || spreadsheetId)}</strong>.`;
-          r4BtnSaveToSheet.disabled = isSavingToSheet;
-          r4BtnSaveToSheet.textContent = isSavingToSheet ? '⏳ ĐANG LƯU...' : '💾 LƯU KẾT QUẢ VÀO GOOGLE SHEET';
-        }
-      }
-    }
-
-    function requestSaveToSheetWithConfirmation() {
-      if (!currentRunResult) return;
-      if (!cachedAccessToken) {
-        setupModal.classList.remove('hidden');
-        showSetupFeedback('Vui lòng đăng nhập Google trước khi lưu kết quả.', true);
-        return;
-      }
-      if (!spreadsheetId) {
-        setupModal.classList.remove('hidden');
-        showSetupFeedback('Vui lòng chọn hoặc tạo Google Sheet trước khi lưu kết quả.', true);
-        return;
-      }
-      if (hasSavedCurrentRun) {
-        openPodiumScreen();
-        return;
-      }
-      openConfirmDialog({
-        title: '<span>📝</span> Xác nhận lưu kết quả vào Google Sheets',
-        desc: `Bạn có muốn thêm dòng kết quả mới vào bảng tính "${spreadsheetMeta.title || spreadsheetId}" không?`,
-        detailsHtml: `
-          <div><strong>Trang tính:</strong> ${escapeHtml(spreadsheetMeta.firstSheetTitle || 'Trang đầu tiên')}</div>
-          <div><strong>Học sinh:</strong> ${escapeHtml(currentRunResult.fullName)} (${escapeHtml(currentRunResult.className || 'Chưa ghi lớp')})</div>
-          <div><strong>Tổng điểm:</strong> ${currentRunResult.totalScore} ⭐ (V1: ${currentRunResult.s1}, V2: ${currentRunResult.s2}, V3: ${currentRunResult.s3}, V4: ${currentRunResult.s4})</div>
-          <div><strong>Huy hiệu:</strong> 🏅 ${escapeHtml(resolveBadgeByScore(currentRunResult.totalScore, currentRunResult.badge))}</div>
-          <div><strong>Thời gian hoàn thành:</strong> ${fmtSeconds(currentRunResult.totalTimeSec)} (${currentRunResult.totalTimeSec} giây)</div>
-        `,
-        okLabel: 'Xác nhận lưu',
-        onConfirm: async () => {
-          try {
-            isSavingToSheet = true;
-            syncSheetsUI();
-            await appendRunResultToSheet(currentRunResult);
-            hasSavedCurrentRun = true;
-            isSavingToSheet = false;
-            syncSheetsUI();
-            await openPodiumScreen();
-          } catch (err) {
-            isSavingToSheet = false;
-            syncSheetsUI();
-            if (r4SheetsStatus) {
-              r4SheetsStatus.textContent = '❌ Lưu thất bại: ' + (err.message || err);
-            }
-          }
-        }
-      });
-    }
-
-    // Event bindings
-    if (btnHeaderSheets) {
-      btnHeaderSheets.addEventListener('click', () => {
-        if (setupIdInput && spreadsheetId) setupIdInput.value = spreadsheetId;
-        if (setupFeedback) setupFeedback.classList.add('hidden');
-        setupModal.classList.remove('hidden');
-      });
-    }
-    if (btnHeaderPodium) {
-      btnHeaderPodium.addEventListener('click', openPodiumScreen);
-    }
-    if (btnCloseSetup) btnCloseSetup.addEventListener('click', () => setupModal.classList.add('hidden'));
-    if (btnDoneSetup) btnDoneSetup.addEventListener('click', () => setupModal.classList.add('hidden'));
-
-    if (r4BtnGoogleSignIn) r4BtnGoogleSignIn.addEventListener('click', signInWithGoogle);
-    if (setupBtnSignIn) setupBtnSignIn.addEventListener('click', signInWithGoogle);
-    if (podiumBtnSignIn) {
-      podiumBtnSignIn.addEventListener('click', async () => {
-        const tok = await signInWithGoogle();
-        if (tok && spreadsheetId) {
-          await openPodiumScreen();
-        } else {
-          renderPodiumUI();
-        }
-      });
-    }
-    if (setupBtnSignOut) setupBtnSignOut.addEventListener('click', signOutGoogle);
-
-    if (r4BtnConfigSheet) {
-      r4BtnConfigSheet.addEventListener('click', () => {
-        if (setupIdInput && spreadsheetId) setupIdInput.value = spreadsheetId;
-        if (setupFeedback) setupFeedback.classList.add('hidden');
-        setupModal.classList.remove('hidden');
-      });
-    }
-    if (podiumBtnConfigSheet) {
-      podiumBtnConfigSheet.addEventListener('click', () => {
-        if (setupIdInput && spreadsheetId) setupIdInput.value = spreadsheetId;
-        if (setupFeedback) setupFeedback.classList.add('hidden');
-        setupModal.classList.remove('hidden');
-      });
-    }
-
-    if (btnConnectExisting) {
-      btnConnectExisting.addEventListener('click', async () => {
-        if (!cachedAccessToken) {
-          showSetupFeedback('Vui lòng nhấn "Sign in with Google" ở Bước 1 trước.', true);
-          return;
-        }
-        const raw = setupIdInput.value;
-        const id = extractSpreadsheetId(raw);
-        if (!id) {
-          showSetupFeedback('Vui lòng dán link hoặc ID của Google Sheet.', true);
-          return;
-        }
-        try {
-          showSetupFeedback('Đang kiểm tra Google Sheet...');
-          const meta = await loadSpreadsheetMetadata(id);
-          showSetupFeedback(`Đã kết nối thành công với "${meta.title}" (tab "${meta.firstSheetTitle}")!`);
-          if (!podiumModal.classList.contains('hidden')) {
-            await openPodiumScreen();
-          }
-        } catch (err) {
-          showSetupFeedback('❌ ' + (err.message || err), true);
-        }
-      });
-    }
-
-    if (btnCreateNew) {
-      btnCreateNew.addEventListener('click', () => {
-        if (!cachedAccessToken) {
-          showSetupFeedback('Vui lòng nhấn "Sign in with Google" ở Bước 1 trước.', true);
-          return;
-        }
-        openConfirmDialog({
-          title: '<span>✨</span> Xác nhận tạo Google Sheet mới',
-          desc: 'Ứng dụng sẽ tạo một bảng tính mới trong Google Drive/Sheets của bạn để lưu kết quả học sinh.',
-          detailsHtml: `
-            <div><strong>Tên bảng tính:</strong> Nông Trại Dữ Liệu Xanh - Kết quả học sinh</div>
-            <div><strong>Cột dữ liệu:</strong> Thời điểm nộp, Họ và tên, Lớp, Tổng điểm, Thời gian (giây &amp; mm:ss), Điểm 4 vòng</div>
-          `,
-          okLabel: 'Xác nhận tạo Sheet',
-          onConfirm: async () => {
-            try {
-              showSetupFeedback('Đang tạo bảng tính mới...');
-              const meta = await createNewSpreadsheet();
-              showSetupFeedback(`✅ Đã tạo bảng tính "${meta.title}" thành công!`);
-              if (!podiumModal.classList.contains('hidden')) {
-                await openPodiumScreen();
-              }
-            } catch (err) {
-              showSetupFeedback('❌ ' + (err.message || err), true);
-            }
-          }
-        });
-      });
-    }
-
-    if (r4BtnSaveToSheet) {
-      r4BtnSaveToSheet.addEventListener('click', requestSaveToSheetWithConfirmation);
-    }
-    if (r4BtnOpenPodium) {
-      r4BtnOpenPodium.addEventListener('click', openPodiumScreen);
-    }
-    if (podiumBtnRefresh) {
-      podiumBtnRefresh.addEventListener('click', openPodiumScreen);
-    }
-    if (btnClosePodium) {
-      btnClosePodium.addEventListener('click', () => podiumModal.classList.add('hidden'));
-    }
-    if (podiumBtnBackSummary) {
-      podiumBtnBackSummary.addEventListener('click', () => podiumModal.classList.add('hidden'));
-    }
-    if (podiumBtnRestartAll) {
-      podiumBtnRestartAll.addEventListener('click', () => {
-        podiumModal.classList.add('hidden');
-        if (typeof window.resetAllGameProgress === 'function') {
-          window.resetAllGameProgress();
-        }
-      });
-    }
-
-    window.onAllRoundsFinishedSummary = function (summaryData) {
-      currentRunResult = summaryData;
-      hasSavedCurrentRun = false;
-      syncSheetsUI();
-    };
-
-    window.resetCurrentRunSubmissionState = function () {
-      currentRunResult = null;
-      hasSavedCurrentRun = false;
-      isSavingToSheet = false;
-      syncSheetsUI();
-    };
-
-    initFirebaseAuth();
-    syncSheetsUI();
+  <script>
 
     (function setupResponsiveStages() {
       const STAGE_SPECS = [
